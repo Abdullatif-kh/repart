@@ -4,7 +4,7 @@
 
 **A marketplace for used car parts that shows the part, its condition and its price before you make the trip.**
 
-An interactive design exploration in Arabic and English: search by part number or VIN, compare photos and condition grades, find a yard, sell a part or a damaged car.
+A working front-end prototype in Arabic and English, built to test a business idea with real customers and a real yard owner: search by part number or VIN, compare photos and condition grades, find a yard, sell a part or a damaged car, and a workspace for the yard owner.
 
 [**Open the site**](https://abdullatif-kh.github.io/repart/)
 
@@ -12,13 +12,53 @@ An interactive design exploration in Arabic and English: search by part number o
 
 ![Browsing parts: studio photos, condition grades, prices and sellers](docs/screenshots/02-browse.webp)
 
-## The idea
+## Where this came from
 
-Finding a used part in Saudi Arabia usually means calling around, driving between yards and discovering on arrival that the part is not the one you were told about. Someone needs an AC connector for a 2009 Ford Expedition, searches for days, and goes back to the seller with the high price because nothing else was clear enough to trust.
+RePart started as an **entrepreneurship course project**: pick a problem in a real market, research it properly, and shape a business around it. The assignment was a report. I went further and designed and built an interactive prototype of the whole product, because an idea about a *marketplace* is much easier to judge, and to argue about with a customer, when you can click through it.
 
-RePart explores a different starting point: **the part you can see**. Every listing shows a photo, the part number, a condition grade, the price, the city and the seller up front, so the comparison happens before the trip, not after it. I imagined the marketplace end to end (buyers, yards, sellers, damaged-car auctions, yard packages and a small staff workspace) and designed and built every screen of it.
+It is a prototype rather than a finished product: the smallest thing that lets you test the idea. It was built to put in front of prospective buyers and a yard owner, so the screens stay simple and every step says what it costs and what happens next. It is not a live service. See [Limits](#limits).
 
-This is a front-end design project. The listings, prices, yards and ratings are illustrative sample data, and nothing is actually bought or sold. See [Limits](#limits).
+## The problem
+
+Finding a used part in Saudi Arabia usually means calling around, driving between yards and discovering on arrival that the part is not the one you were told about. Someone needs an AC connector for a 2009 Ford Expedition, searches for days, pays people to look in another city, and in the end goes back to the local seller with the high price, because nothing else was clear enough to trust. The part was in the same city all along; he just could not see it.
+
+A yard sees 20 to 60 visitors a day and about 10 of them buy. New cars are written in a paper notebook and parked, and the customer searches inside the cars himself, 15 to 20 minutes per part. In a small survey of car owners (14 answers, so treat it as a signal, not proof), 43% spent more than three hours finding one part, 71% visited three or more yards, about 93% phoned before going, and 93% wanted one online place for it. The features they asked for most were clear photos (79%) and accurate specifications (71%).
+
+RePart explores a different starting point: **the part you can see**. Every listing shows a photo, the part number, a condition grade, the price, the city and the seller up front, so the comparison happens before the trip, not after it.
+
+## The market
+
+The research behind the idea (about 20 apps and websites studied, more than 330 app-store reviews read, 150+ sources on how the trade works in the US, UK, Germany, the wider EU and the Gulf) put the opportunity in numbers:
+
+| Fact | Number | Source and caveat |
+|---|---|---|
+| Registered vehicles in Saudi Arabia | **15.88 million** at the end of 2024 (+7% in a year); about 1.03 million new registrations | GASTAT. The largest fleet in the Gulf |
+| Used cars sold per year | About **1.2 million**, worth roughly **80 billion SAR** | Al-Watan report (2023). Other firms count up to 1.6 million sales a year |
+| Spare-parts market | About **21 billion SAR** (2019); research firms put it at $5.4 to $6.3 billion in 2025 | SIDF via Al-Watan; Mordor, TechSci, IMARC. The firms disagree a lot |
+| Used-parts market | About **13 billion SAR** | Traders quoted in 2015, so old |
+| Licensed scrapyard centres | About **1,400**; one Riyadh district alone has 1,000+ shops | Absher via Almuraba (2023) |
+| Accidents | Najm handles **10,000 to 14,000 a day**, up 15% in 2025 | Al Eqtisadiah, Saudi Gazette |
+| Insured vehicles | **11 million**, on 84.3 billion SAR of premiums | Insurance Authority |
+| Cars scrapped per year | 250,000+, mostly informally | One industry estimate, unverified |
+| Parts price outlook | Up to 25% higher, with demand for refurbished parts rising | Saudi Auto, March 2026 |
+
+Some of these figures are old or come from a single source, and market firms differ widely, so they are a sense of scale and not a forecast. The same trade is a large organised industry abroad (in the US more than 9,000 recyclers and about $32 billion a year), while here it is still mostly informal and undigitised. That gap is the point.
+
+## Why RePart is different
+
+The most useful research was reading what users of the existing apps complain about, then designing against each complaint.
+
+| Existing apps and sites | What users hate | What RePart does instead |
+|---|---|---|
+| Speero, Tashleeh Part, Tashleeh Pro (pay a 10 to 45 SAR fee to search or quote) | Paying before the search, and losing the money when nothing is found. By far the most common complaint | **Search is free**; a fee exists only after a completed sale |
+| Tashleeh Master (runners search for you) | Prices two to five times the yard price (a 2011 Camry door: 200 to 300 SAR in yards, 550 in the app) | The **yard's own price**, no middleman, and several yards compared side by side |
+| Apps where yards list their own stock | Empty apps: yard workers are not tech users | **Field inspectors digitise each yard**; the yard owner does no data entry |
+| Haraj (general classifieds, 4.7 stars) | Misleading ads, no part numbers, no fitment | **Part number, condition grade and notes** on every listing; a VIN identifies the car but never claims a fit |
+| Quotes that take days | Slow, and one offer at a crazy price | Instant results because the stock is already listed |
+| Orders cancelled after payment because the part was sold | Wasted trips | **Last-checked date** and a stock confirmation **before** you travel |
+| Insurance auctions (about 285 cars per auction, 1,000 SAR fee, sold as-is) | No expert grading, buyers must travel to inspect | **Auctions with an inspector's report** before the bid, and a fixed end time |
+
+Beyond parts from yards, the prototype covers three more services the research argued for: a **warehouse** for people and shops with unsold parts (kept at home for a 5% commission, or stored with RePart for 10%), a **sell-it-now** estimate for people who need cash, and **damaged-car auctions** for yards across the Kingdom. Jeddah is the first city, then Riyadh.
 
 ## What you can do
 
@@ -33,7 +73,8 @@ This is a front-end design project. The listings, prices, yards and ratings are 
 | **Sell a damaged car** | Describe the damage, add photos and pick an inspection date |
 | **Auctions** | Damaged-car auctions with a report before the bid, a live countdown and bid validation |
 | **Yard packages** | Three sizes (399, 699 and 1,199 SAR a month) with listing and visit limits |
-| **Staff and warehouse** | A sample workspace for visit routes, stock updates and warehouse intake |
+| **Yard owner workspace** | Pick a yard, see the buyers asking for its parts, confirm stock or mark a part unavailable, mark it ready and complete the sale, and edit prices and stock |
+| **Staff and warehouse** | A sample workspace for the visits, stock updates and warehouse intake that RePart's own field staff would run |
 
 ## How it is designed
 
@@ -68,7 +109,7 @@ Orange is for actions, on black text, and the rest is white and neutrals. A stat
 
 ### Two languages, properly
 
-Arabic is not a translation bolted on: every page and state exists in both languages, the layout mirrors right to left, part numbers and prices stay left-to-right inside Arabic text, and the language switch keeps you on the same page.
+Arabic is not a translation bolted on: every page and state exists in both languages, the layout mirrors right to left (drop-down arrows, hints and arrows included), part numbers and prices stay left-to-right inside Arabic text, and the language switch keeps you on the same page.
 
 ### Built for the phone in your hand
 
@@ -87,7 +128,8 @@ Most buyers will meet this on a phone, in a yard. All text is at least 14 px, ta
 | ![Yard packages](docs/screenshots/06-plans.webp) | ![A yard page](docs/screenshots/08-yard.webp) |
 | **Packages.** Three sizes for yards. | **Yard.** Stock, makes and illustrative ratings. |
 
-![The home page in Arabic, right to left](docs/screenshots/07-home-ar.webp)
+| ![Yard owner workspace](docs/screenshots/10-yard-owner.webp) | ![The home page in Arabic, right to left](docs/screenshots/07-home-ar.webp) |
+| **Yard owner.** Buyer requests to confirm, decline or complete. | **Arabic.** The same pages, mirrored right to left. |
 
 ## Run it
 
@@ -104,7 +146,7 @@ Open http://localhost:8000. Everything you do (saved parts, comparisons, request
 | Link | Opens |
 |---|---|
 | `?lang=en` or `?lang=ar` | The site in a language |
-| `#parts`, `#part/p1`, `#yards`, `#sell`, `#auctions`, `#plans` | A page directly |
+| `#parts`, `#part/p1`, `#yards`, `#sell`, `#auctions`, `#plans`, `#owner` | A page directly |
 
 ## Project layout
 
@@ -129,7 +171,7 @@ To add a part, add an entry to `assets/js/catalogue.js` and a 1200 × 900 photo 
 
 ## Limits
 
-- It is a design exploration, not a live service. There is no backend, no accounts and no payment; requests, bids and offers only update your own browser.
+- It is a prototype for testing the idea, not a live service. There is no backend, no accounts and no payment; requests, bids and offers only update your own browser.
 - Listings, part numbers (RP-00001 and so on), prices, yards and ratings are illustrative. Yard names are examples, not real businesses.
 - Photographs show the type of part. They do not identify a listed item or confirm that it fits a car.
 - VIN decoding calls the public NHTSA API and needs a connection; the manual car picker works offline.
