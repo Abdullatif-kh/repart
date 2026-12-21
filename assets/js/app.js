@@ -120,7 +120,7 @@ const icons = {
 };
 const I = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name] || icons.box}</svg>`;
 const image = (file, alt, cls = "", eager = false) =>
-  `<img src="${file.startsWith("data:image/") ? file : "assets/parts/" + file + ".webp"}" alt="${E(alt)}" width="1200" height="900" class="${cls}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  `<img src="${file.startsWith("data:image/") ? file : "assets/parts/" + file + ".webp"}" alt="${E(alt)}" width="1200" height="900" class="${cls}" ${eager ? 'fetchpriority="high"' : 'loading="eager"'} decoding="async">`;
 const badge = (g, extra = "") =>
   `<span class="badge ${g}">${gradeLabel(g)}${extra ? " " + extra : ""}</span>`;
 const B = (text, action, cls = "primary", data = "") =>
@@ -158,6 +158,17 @@ const categories = () =>
   ].map((c) => [c, category(c)]);
 const seedParts = window.REPART_CATALOGUE;
 const yards = window.REPART_YARDS;
+
+// Every photo is requested and decoded once, at start-up, and kept in memory. Cards and part pages then
+// show them instantly instead of loading each picture as it scrolls into view.
+const photoCache = [
+  ...new Set([...seedParts.map((p) => p.image), ...yards.map((y) => y.image), "engine-new", "hilux"]),
+].map((name) => {
+  const img = new Image();
+  img.src = `assets/parts/${name}.webp`;
+  img.decode().catch(() => {});
+  return img;
+});
 function parts() {
   return [...seedParts, ...state.listings].map((p) => ({ ...p, ...(state.updates[p.id] || {}) }));
 }
