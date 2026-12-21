@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>RePart layout check</title></head>
+<body>
+<pre id="out">running</pre>
+<script>
+// Opens every page at several screen sizes in both languages and reports what is wrong:
+// sideways scrolling, text under 14 px, broken pictures and tap targets under 40 px.
+// ?routes=home,parts limits the pages; ?langs=en limits the languages; ?quick=1 uses four sizes.
+const q = new URLSearchParams(location.search);
+const ROUTES = ["home", "parts", "part/p1", "part/p17", "yards", "yard/y1", "compare", "sell", "plans", "warehouse",
+  "auctions", "auction/a1", "account", "staff", "help", "terms", "about"];
+const ALL = [[360, 740], [390, 844], [412, 915], [768, 1024], [1024, 768], [1280, 800], [1440, 900], [1920, 1080], [2560, 1440]];
+const sizes = q.get("quick") ? ALL.filter(([w]) => [360, 768, 1280, 1920].includes(w)) : ALL;
+const routes = q.get("routes") ? q.get("routes").split(",") : ROUTES;
+const langs = q.get("langs") ? q.get("langs").split(",") : ["en", "ar"];
+const problems = new Map();
+const add = (tag, msg) => { const k = `${tag} | ${msg}`; problems.set(k, (problems.get(k) || 0) + 1); };
+
+function inspect(doc, win, tag) {
+  const root = doc.documentElement;
+  if (root.scrollWidth > win.innerWidth + 1) add(tag, `page scrolls sideways (${root.scrollWidth} > ${win.innerWidth})`);
+  if (!doc.querySelector("#main").children.length) add(tag, "page is empty");
+  const seenText = new Set(), seenTap = new Set();
+  for (const el of doc.body.querySelectorAll("*")) {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    const cs = win.getComputedStyle(el);
+    if (cs.visibility === "hidden" || cs.display === "none") continue;
+    // text under 14 px
+    const hasText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1);
+    if (hasText && parseFloat(cs.fontSize) < 14 && !el.closest("noscript")) {
+      const k = `${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} ${cs.fontSize}`;
+      if (!seenText.has(k)) { seenText.add(k); add(tag, `text under 14px: ${k}`); }
+    }
+    // broken pictures
+    if (el.tagName === "IMG" && el.complete && el.naturalWidth === 0) add(tag, `broken picture: ${el.getAttribute("src")}`);
+    // tap targets
+    if (["BUTTON", "A", "SELECT", "INPUT", "SUMMARY"].includes(el.tagName) && !el.closest("p, li:not(.nav-item), .text-page, footer")) {
+      if (el.tagName === "INPUT" && ["checkbox", "radio", "hidden"].includes(el.type)) continue;
+      if (r.height < 36 && r.width < 44) {
+        const k = `${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} ${Math.round(r.width)}x${Math.round(r.height)}`;
+        if (!seenTap.has(k)) { seenTap.add(k); add(tag, `small tap target: ${k}`); }
+      }
+    }
+  }
+}
+
+(async () => {
+  let n = 0;
+  for (const [w, h] of sizes) for (const route of routes) for (const lang of langs) {
+    const f = document.createElement("iframe");
+    f.style.cssText = `width:${w}px;height:${h}px;border:0;position:absolute;left:0;top:0`;
+    f.src = `../index.html?lang=${lang}#${route}`;
+    document.body.append(f);
+    await new Promise((r) => (f.onload = r));
+    for (let i = 0; i < 160 && !f.contentDocument.querySelector("#main")?.children.length; i++) await new Promise((r) => setTimeout(r, 50));
+    f.contentDocument.querySelectorAll("img[loading=lazy]").forEach((i) => (i.loading = "eager"));
+    await new Promise((r) => setTimeout(r, 120));
+    try { inspect(f.contentDocument, f.contentWindow, `${w}x${h} ${lang} ${route}`); } catch (e) { add(`${w}x${h} ${lang} ${route}`, "script error: " + e); }
+    f.remove(); n++;
+  }
+  const lines = [...problems].map(([k, c]) => (c > 1 ? `${k}  (x${c})` : k));
+  document.getElementById("out").textContent = `checked ${n}\n` + (lines.length ? lines.join("\n") : "NO PROBLEMS");
+  document.title = "done";
+})();
+</script>
+</body>
+</html>

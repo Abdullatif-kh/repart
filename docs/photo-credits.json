@@ -1,0 +1,202 @@
+{
+  "alternator": {
+    "file": "alternator.webp",
+    "page": "https://pxhere.com/en/photo/1340161",
+    "license": "CC0",
+    "author": "",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "edit": "Background removed, placed on a studio background, resized, converted to WebP."
+  },
+  "headlight": {
+    "file": "headlight.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:%22_12_-_ITALY_-_FIAT_Freemont_headlamps.jpg",
+    "license": "CC BY-SA 3.0 it",
+    "author": "Pava",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/it/",
+    "edit": "Cropped to the headlamp, resized, converted to WebP."
+  },
+  "suspension": {
+    "file": "suspension.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Federbein.JPG",
+    "license": "Public domain",
+    "author": "",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "edit": "Background removed, placed on a studio background, resized, converted to WebP."
+  },
+  "hilux": {
+    "file": "hilux.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Toyota_Hilux_crash_4.jpg",
+    "license": "CC0",
+    "author": "",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "edit": "Resized, converted to WebP."
+  },
+  "starter": {
+    "file": "starter.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Automobile_starter.JPG",
+    "license": "CC BY-SA 3.0",
+    "author": "Willdre",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "edit": "Background removed, placed on a studio background, resized, converted to WebP."
+  },
+  "radiator": {
+    "file": "radiator.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Radiateur_r4.JPG",
+    "license": "Public domain",
+    "author": "Snoopy1974",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "edit": "Background removed, placed on a studio background, resized, converted to WebP."
+  },
+  "fuel-pump": {
+    "file": "fuel-pump.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Bosch_Fuel_Pump_0_580_254_957-92467.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Raimond Spekking",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "edit": "Background removed, placed on a studio background, resized, converted to WebP."
+  },
+  "steering-rack": {
+    "file": "steering-rack.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Power_steering_rack.jpg",
+    "license": "CC BY 2.0",
+    "author": "l0lnix",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "edit": "Background removed, placed on a studio background, resized, converted to WebP."
+  },
+  "caliper": {
+    "file": "caliper.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Brake_caliper_honda_jazz.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Tharish",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "edit": "Background removed, placed on a studio background, resized, converted to WebP."
+  },
+  "control-arm": {
+    "file": "control-arm.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Track_control_arm_for_a_Kia_Ceed_02.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "So9q",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "edit": "Background removed, placed on a studio background, resized, converted to WebP."
+  },
+  "thermostat": {
+    "file": "thermostat.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:1-1111_Automobile_Thermostat_20180929_1730.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "1-1111",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "edit": "Background removed, placed on a studio background, resized, converted to WebP."
+  },
+  "clutch": {
+    "file": "clutch.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Clutchdisc.jpg",
+    "license": "Public domain",
+    "author": "Sonett72",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "edit": "Background removed, placed on a studio background, resized, converted to WebP."
+  },
+  "engine-new": {
+    "file": "engine-new.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:2AR-FE_2015_Toyota_Camry_Atara_S.jpg",
+    "license": "CC0",
+    "author": "VistaSunset",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "edit": "Cropped, resized, converted to WebP."
+  },
+  "ecu": {
+    "file": "ecu.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:JECS_GA16DE_ECU.jpg",
+    "license": "Public domain",
+    "author": "RB30DE",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "edit": "Background removed, placed on a studio background, resized, converted to WebP."
+  },
+  "wheel": {
+    "file": "wheel.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Carre_wheels.jpg",
+    "license": "Public domain",
+    "author": "Bahabilgen",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "edit": "Background removed, placed on a studio background, resized, converted to WebP."
+  },
+  "wheel-2": {
+    "file": "wheel-2.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Carrewheels.JPG",
+    "license": "Public domain",
+    "author": "Bahabilgen",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "edit": "Background removed, placed on a studio background, resized, converted to WebP."
+  },
+  "spark-plugs": {
+    "file": "spark-plugs.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Spark_plug.jpg",
+    "license": "Public domain",
+    "author": "",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "edit": "Background removed, placed on a studio background, resized, converted to WebP."
+  },
+  "throttle": {
+    "file": "throttle.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Throttle_body.jpg",
+    "license": "Public domain",
+    "author": "M10",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "edit": "Background removed, placed on a studio background, resized, converted to WebP."
+  },
+  "oil-filter": {
+    "file": "oil-filter.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Filtro_olio_avvitabile.JPG",
+    "license": "Public domain",
+    "author": "Elwood",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "edit": "Background removed, placed on a studio background, resized, converted to WebP."
+  },
+  "mirror": {
+    "file": "mirror.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Toyota_86_GT_-_Rear-view_Mirror.jpg",
+    "license": "CC0",
+    "author": "Cllackr",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "edit": "Background removed, placed on a studio background, resized, converted to WebP."
+  },
+  "timing-belt": {
+    "file": "timing-belt.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Cinghia_distribuzione.JPG",
+    "license": "Public domain",
+    "author": "Riccardo Nicola",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "edit": "Background removed, placed on a studio background, resized, converted to WebP."
+  },
+  "connector": {
+    "file": "connector.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:ISO_connectors_for_head_unit_in_car.JPG",
+    "license": "CC BY-SA 2.5",
+    "author": "Petter73",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "edit": "Background removed, placed on a studio background, resized, converted to WebP."
+  },
+  "compressor": {
+    "file": "compressor.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:MHI_AC_COMPRESSOR_(Minica_H42V).jpg",
+    "license": "CC0",
+    "author": "Hd207",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "edit": "Cropped to the part, resized, converted to WebP."
+  },
+  "ecu-2": {
+    "file": "ecu-2.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:JECS_RB30E_ECU.jpg",
+    "license": "Public domain",
+    "author": "RB30DE",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "edit": "Background removed, placed on a studio background, resized, converted to WebP."
+  },
+  "kia-headlamp": {
+    "file": "kia-headlamp.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Kia_Stinger_front_headlight.jpg",
+    "license": "CC0",
+    "author": "Xantia67",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "edit": "Cropped, resized, converted to WebP."
+  }
+}
