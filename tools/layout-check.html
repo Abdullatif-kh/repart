@@ -9,7 +9,7 @@
 // ?routes=home,parts limits the pages; ?langs=en limits the languages; ?quick=1 uses four sizes.
 const q = new URLSearchParams(location.search);
 const ROUTES = ["home", "parts", "part/p1", "part/p17", "yards", "yard/y1", "compare", "sell", "plans", "warehouse",
-  "auctions", "auction/a1", "account", "staff", "help", "terms", "about"];
+  "auctions", "auction/a1", "account", "staff", "owner", "owner?tab=requests", "owner?tab=parts", "help", "terms", "about"];
 const ALL = [[360, 740], [390, 844], [412, 915], [768, 1024], [1024, 768], [1280, 800], [1440, 900], [1920, 1080], [2560, 1440]];
 const sizes = q.get("quick") ? ALL.filter(([w]) => [360, 768, 1280, 1920].includes(w)) : ALL;
 const routes = q.get("routes") ? q.get("routes").split(",") : ROUTES;

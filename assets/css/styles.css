@@ -926,7 +926,7 @@ tr:last-child td {
 .form-note {
   font-size: 14px;
   color: var(--muted);
-  margin-top: 8px;
+  margin-block: 8px 16px;
 }
 .choice-row {
   display: grid;
@@ -3241,4 +3241,91 @@ html[dir="rtl"] body { line-height: 1.7; }
   min-height: 44px;
   padding-inline: 8px;
   margin-inline: -8px;
+}
+
+/* Drop-downs: our own chevron, so the arrow sits a comfortable distance from the edge on both sides */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-inline: 14px 44px;
+  background-color: var(--white);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px;
+  text-overflow: ellipsis;
+}
+html[dir="rtl"] select {
+  padding-inline: 14px 44px;
+  background-position: left 16px center;
+}
+select:disabled {
+  opacity: 0.6;
+}
+
+/* Latin-only fields (VIN, part numbers) keep left-to-right typing, but an Arabic hint should read right-to-left */
+html[dir="rtl"] input[dir="ltr"]:placeholder-shown {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Yard owner workspace */
+.owner-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.owner-bar .tabs {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.owner-switch {
+  min-width: 240px;
+  flex: 0 1 300px;
+}
+.row-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.owner-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.owner-step {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.owner-step h3 {
+  margin-block: 12px 8px;
+}
+.owner-step p {
+  color: var(--muted);
+}
+.owner-num {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  .owner-steps {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .owner-switch {
+    flex-basis: 100%;
+  }
 }

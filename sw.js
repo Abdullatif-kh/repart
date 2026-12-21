@@ -2,7 +2,7 @@
 // instantly and keep working without a connection. Files are refreshed in the background on
 // every visit; change VERSION to drop the whole cache.
 
-const VERSION = "repart-v1";
+const VERSION = "repart-v2";
 const FILES = [
   "./",
   "index.html",
