@@ -14,7 +14,7 @@ A working front-end prototype in Arabic and English, built to test a business id
 
 ## Where this came from
 
-RePart started as an **entrepreneurship course project**: pick a problem in a real market, research it properly, and shape a business around it. The assignment was a report. I went further and designed and built an interactive prototype of the whole product, because an idea about a *marketplace* is much easier to judge, and to argue about with a customer, when you can click through it.
+RePart is a **design exploration**: pick a problem in a real market, research it properly, and shape a product around it. I designed and built an interactive prototype of the whole product, because an idea about a *marketplace* is much easier to judge, and to argue about with a customer, when you can click through it.
 
 It is a prototype rather than a finished product: the smallest thing that lets you test the idea. It was built to put in front of prospective buyers and a yard owner, so the screens stay simple and every step says what it costs and what happens next. It is not a live service. See [Limits](#limits).
 
@@ -64,13 +64,13 @@ Beyond parts from yards, the prototype covers three more services the research a
 
 | Area | What it does |
 |---|---|
-| **Find parts** | Browse 36 listings. One tap picks the make, model or category; city, condition, price and year sit next to the results. Search by part name, part number or VIN |
+| **Find parts** | Start from the car on the home page (tap the lights, the wheels, the engine), from three choices in order (make, model, year), from a part name or number, or from a VIN. Then narrow 36 listings by make, model, category, city, condition, price and year. Only choices that lead to a part are offered, and results show as a list or a grid |
 | **Your car** | Enter a VIN (decoded with the public NHTSA service, with a manual fallback) or pick make, model and year. Results are narrowed to what the car could take. A VIN identifies a vehicle; it never claims a part fits |
 | **Part page** | Large photo, reference number, condition grade and notes, the vehicles it is listed for, the fee and the total you would pay, the seller, a check against your car, and one button to contact the seller or offer another price |
 | **Save and compare** | Save parts for later and compare up to three side by side |
 | **Yards** | Five sample yards with their cities, makes, stock and illustrative ratings. Reviews saved on your device |
-| **Sell a part** | Three routes: keep it with you (5% after sale), store it with RePart (10% after sale) or request a buying offer (subject to inspection). The estimate updates as you type |
-| **Sell a damaged car** | Describe the damage, add photos and pick an inspection date |
+| **Sell a part** | Three short steps: the part, the price, your details. Keep it with you (5% after sale), store it with RePart (10% after sale) or request a buying offer (subject to inspection). The estimate updates as you type |
+| **Sell a damaged car** | Three short steps: the car, its condition, and a day for the inspection |
 | **Auctions** | Three sample damaged-car auctions, each with a report before the bid, its own countdown and quick bid steps |
 | **Yard packages** | Three sizes (399, 699 and 1,199 SAR a month) with listing and visit limits |
 | **Yard owner workspace** | Pick a yard, see the buyers asking for its parts, confirm stock or mark a part unavailable, mark it ready and complete the sale, and edit prices and stock |
@@ -80,13 +80,23 @@ Beyond parts from yards, the prototype covers three more services the research a
 
 ### Familiar from the first visit
 
-People here already buy and sell on classified sites, so the browsing follows what they know: a large search box, then rows of makes and categories to tap, then listings with the price, seller and city. Global parts sites added the rest: whether the part is listed for your car, the full price with the fee, and making an offer. Prices use the official Saudi riyal sign, to the left of the number in both languages.
+The layout comes from opening eleven sites that sell cars or parts and noting what each one makes easy.
+
+| Seen on | Used here |
+|---|---|
+| Haraj | Listings as rows on a phone, and a raised add button in the middle of the bottom bar |
+| Speero, Autodoc, BE FORWARD | Make, model and year chosen in order, with the later steps closed until the earlier one is set, and a car that stays with you on every parts page |
+| Syarah, Motory, OpenSooq | A calm first screen with one search card, then a few large choices |
+| eBay, RRR | Whether the part is listed for your car, a condition word that explains itself, the full price with the fee, making an offer |
+| Copart, Cars & Bids | Time left on the photo, and the bid and the clock together at the top of the auction |
+
+On a phone, the price and the main button stay at the bottom of the part and auction pages. Prices use the official Saudi riyal sign, to the left of the number in both languages.
 
 ### Photographs that can be compared
 
 A marketplace lives or dies on its photographs, and stock photos of car parts arrive on every background imaginable: gravel, a red tablecloth, an engine bay. Side by side they look like twenty different shops.
 
-Each photo was cut out and placed on one shared warm-grey studio background with a soft contact shadow, so the grid reads as one catalogue and the eye compares the parts, not the backdrops. The photos that show a part in place (an engine, two headlamps and a compressor) are cropped tightly instead, because cutting them out would remove the evidence. The auction Hilux starts from a real, freely licensed photo of a crash: an AI tool moved the car into a dismantling yard and made the closer view and the view of the back. The other two auction cars and the yard on the home page were made with an AI tool. The report describes only what the pictures show. Every photo is credited, with its licence and how it was edited, on the [credits page](image-sources.html).
+Each photo was cut out and placed on one shared warm-grey studio background with a soft contact shadow, so the grid reads as one catalogue and the eye compares the parts, not the backdrops. The photos that show a part in place (an engine, two headlamps and a compressor) are cropped tightly instead, because cutting them out would remove the evidence. The auction Hilux starts from a real, freely licensed photo of a crash: an AI tool moved the car into a dismantling yard and made the closer view and the view of the back. The clean car on the home page is a real photo by NAM CZ on Unsplash, cut out of its street. The other two auction cars and the yard on the yards page were made with an AI tool. The report describes only what the pictures show. Every photo is credited, with its licence and how it was edited, on the [credits page](image-sources.html).
 
 ![Before and after: the same parts as found and on the studio background](docs/photo-treatment.webp)
 
@@ -97,11 +107,11 @@ The visual identity is the supplied RePart artwork: an orange rounded R, an off-
 | Role | Colour |
 |---|---|
 | Signal orange, actions | `#FF5A1F` |
-| Orange for small text (5.2:1 on white) | `#C43D0A` |
-| Ink, headings | `#111111` |
-| Body text | `#444444` |
-| Surface | `#F5F5F4` |
-| Success, warning, error | `#176B4D`, `#8A5700`, `#B42318` |
+| Orange for text | `#B83808` |
+| Ink, headings | `#15181C` |
+| Body text | `#3D434A` |
+| Surface | `#F3F4F6` |
+| Success, warning, error | `#14664A`, `#7A4B00`, `#A92117` |
 
 Orange is for actions, on black text, and the rest is white and neutrals. A status always carries a word as well as a colour. Type is Almarai in both languages, self-hosted, so switching language keeps the same voice.
 
@@ -117,7 +127,7 @@ Arabic is not a translation bolted on: every page and state exists in both langu
 
 ### Built for the phone in your hand
 
-Most buyers will meet this on a phone, in a yard. All text is at least 16 px, tap targets are checked automatically, there is a bottom navigation bar on small screens, the filters fold away behind a button, and tapping never flashes the browser's blue highlight. After the first visit an offline cache keeps the whole site, photos included, available without a connection.
+Most buyers will meet this on a phone, in a yard. All text is at least 16 px, tap targets are checked automatically, there is a bottom navigation bar on small screens, the filters open as a full page with the number of results on the button, and tapping never flashes the browser's blue highlight. After the first visit an offline cache keeps the whole site, photos included, available without a connection.
 
 ![The site on phone-sized screens, in English and Arabic](docs/screenshots/09-phones.webp)
 
@@ -126,9 +136,9 @@ Most buyers will meet this on a phone, in a yard. All text is at least 16 px, ta
 | | |
 |---|---|
 | ![Home](docs/screenshots/01-home.webp) | ![Part page](docs/screenshots/03-part.webp) |
-| **Home.** Search first, then your car and the part. | **Part.** Photo, grade, price, fee and seller. |
+| **Home.** Tap a place on the car, or choose make, model and year. | **Part.** Photo, grade, price, fee and seller. |
 | ![Selling a part](docs/screenshots/04-sell.webp) | ![Damaged-car auction](docs/screenshots/05-auctions.webp) |
-| **Sell.** Three routes and a live estimate. | **Auctions.** A report before the bid. |
+| **Sell.** One step at a time. | **Auctions.** A report before the bid. |
 | ![Yard packages](docs/screenshots/06-plans.webp) | ![A yard page](docs/screenshots/08-yard.webp) |
 | **Packages.** Three sizes for yards. | **Yard.** Stock, makes and illustrative ratings. |
 
