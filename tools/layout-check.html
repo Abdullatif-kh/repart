@@ -5,7 +5,7 @@
 <pre id="out">running</pre>
 <script>
 // Opens every page at several screen sizes in both languages and reports what is wrong:
-// sideways scrolling, text under 14 px, broken pictures and tap targets under 40 px.
+// sideways scrolling, text under 16 px, broken pictures and tap targets under 40 px.
 // ?routes=home,parts limits the pages; ?langs=en limits the languages; ?quick=1 uses four sizes.
 const q = new URLSearchParams(location.search);
 const ROUTES = ["home", "parts", "part/p1", "part/p17", "yards", "yard/y1", "compare", "sell", "plans", "warehouse",
@@ -27,16 +27,17 @@ function inspect(doc, win, tag) {
     if (!r.width || !r.height) continue;
     const cs = win.getComputedStyle(el);
     if (cs.visibility === "hidden" || cs.display === "none") continue;
-    // text under 14 px
+    // text under 16 px
     const hasText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1);
-    if (hasText && parseFloat(cs.fontSize) < 14 && !el.closest("noscript")) {
+    if (hasText && parseFloat(cs.fontSize) < 16 && !el.closest("noscript")) {
       const k = `${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} ${cs.fontSize}`;
-      if (!seenText.has(k)) { seenText.add(k); add(tag, `text under 14px: ${k}`); }
+      if (!seenText.has(k)) { seenText.add(k); add(tag, `text under 16px: ${k}`); }
     }
     // broken pictures
     if (el.tagName === "IMG" && el.complete && el.naturalWidth === 0) add(tag, `broken picture: ${el.getAttribute("src")}`);
     // tap targets
     if (["BUTTON", "A", "SELECT", "INPUT", "SUMMARY"].includes(el.tagName) && !el.closest("p, li:not(.nav-item), .text-page, footer")) {
+      if (el.classList.contains("sr-only")) continue; // its label is the target
       if (el.tagName === "INPUT" && ["checkbox", "radio", "hidden"].includes(el.type)) continue;
       if (r.height < 36 && r.width < 44) {
         const k = `${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} ${Math.round(r.width)}x${Math.round(r.height)}`;

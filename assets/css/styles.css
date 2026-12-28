@@ -17,7 +17,7 @@
   --error: #b42318;
   --error-soft: #fdebe9;
   --radius: 12px;
-  --font: Inter, Arial, sans-serif;
+  --font: Almarai, Tahoma, Arial, sans-serif;
   --arabic: Almarai, Tahoma, Arial, sans-serif;
   --container: 1240px;
 }
@@ -52,7 +52,7 @@ h2,
 h3,
 h4 {
   font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: 0;
   line-height: 1.2;
 }
 html[dir="rtl"] h1,
@@ -144,16 +144,16 @@ a svg {
   color: var(--muted);
 }
 .small {
-  font-size: 14px;
+  font-size: 16px;
 }
 .caption {
-  font-size: 14px;
+  font-size: 16px;
 }
 .eyebrow {
   display: block;
   color: var(--orange-text);
-  font-weight: 600;
-  font-size: 14px;
+  font-weight: 700;
+  font-size: 16px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   margin-bottom: 16px;
@@ -224,11 +224,11 @@ html[dir="rtl"] .eyebrow {
   flex: 1;
 }
 .desktop-nav a {
-  font-size: 14px;
+  font-size: 16px;
   position: relative;
   padding-block: 12px;
   color: var(--body);
-  font-weight: 500;
+  font-weight: 700;
   white-space: nowrap;
 }
 .desktop-nav a[aria-current="page"] {
@@ -270,8 +270,8 @@ html[dir="rtl"] .eyebrow {
 }
 .lang-button {
   padding: 10px 12px;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
 }
 .btn {
   display: inline-flex;
@@ -280,8 +280,8 @@ html[dir="rtl"] .eyebrow {
   gap: 8px;
   min-height: 48px;
   padding: 12px 20px;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
   border: 1px solid transparent;
   border-radius: var(--radius);
   transition:
@@ -323,7 +323,7 @@ html[dir="rtl"] .eyebrow {
 }
 .link {
   color: var(--orange-text);
-  font-weight: 600;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -343,7 +343,7 @@ html[dir="rtl"] .eyebrow {
 }
 .demo-strip {
   background: var(--tint);
-  font-size: 14px;
+  font-size: 16px;
   color: var(--body);
   padding: 6px 16px;
   text-align: center;
@@ -393,7 +393,7 @@ html[dir="rtl"] .hero-copy {
   font-size: 64px;
   max-width: 610px;
   line-height: 1.1;
-  letter-spacing: -0.05em;
+  letter-spacing: 0;
 }
 .hero h1 span {
   color: var(--orange);
@@ -428,8 +428,8 @@ html[dir="rtl"] .hero h1 {
   background: var(--white);
   color: var(--ink);
   padding: 12px 20px;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
 }
 .search-home {
   padding-block: 32px;
@@ -449,8 +449,8 @@ html[dir="rtl"] .hero h1 {
 }
 .field label,
 .field legend {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
 }
 .input,
 select,
@@ -461,7 +461,7 @@ textarea {
   background: var(--white);
   border: 1px solid var(--control);
   color: var(--ink);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.6;
 }
 .input::placeholder,
@@ -495,8 +495,8 @@ textarea {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
   padding-block: 12px;
 }
 .category-link svg {
@@ -549,7 +549,7 @@ textarea {
 }
 .product-card .meta {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
   display: flex;
   gap: 8px;
   align-items: center;
@@ -562,7 +562,7 @@ textarea {
   margin: 12px 0;
 }
 .product-card .part-no {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--muted);
   font-family: var(--font);
   overflow-wrap: anywhere;
@@ -584,9 +584,9 @@ textarea {
   gap: 4px;
   align-items: center;
   padding: 4px 10px;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.4;
-  font-weight: 600;
+  font-weight: 700;
   border-radius: 999px;
   width: max-content;
   max-width: 100%;
@@ -627,7 +627,7 @@ textarea {
 .benefit p {
   margin-top: 12px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
 }
 .split-banner {
   background: var(--surface);
@@ -665,12 +665,12 @@ textarea {
   display: flex;
   gap: 24px;
   flex-wrap: wrap;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--muted);
 }
 .footer-caption {
   margin-top: 16px;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--muted);
 }
 .browse-layout {
@@ -743,7 +743,7 @@ textarea {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--muted);
   margin-bottom: 28px;
   flex-wrap: wrap;
@@ -768,7 +768,7 @@ textarea {
   padding: 8px 16px;
   text-align: center;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
   background: var(--surface);
 }
 .part-title h1 {
@@ -799,20 +799,20 @@ textarea {
   gap: 20px;
   padding: 12px 0;
   border-top: 1px solid var(--border);
-  font-size: 14px;
+  font-size: 16px;
 }
 .spec-row dt {
   color: var(--muted);
 }
 .spec-row dd {
   margin: 0;
-  font-weight: 600;
+  font-weight: 700;
 }
 .note {
   background: var(--tint);
   padding: 16px 20px;
   border-inline-start: 3px solid var(--orange);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.8;
   margin-top: 24px;
 }
@@ -845,7 +845,7 @@ textarea {
   align-items: flex-start;
   gap: 12px;
   margin: 12px 0;
-  font-size: 14px;
+  font-size: 16px;
 }
 .check-list svg {
   width: 20px;
@@ -863,7 +863,7 @@ table {
   border-collapse: collapse;
   width: 100%;
   text-align: start;
-  font-size: 14px;
+  font-size: 16px;
 }
 th,
 td {
@@ -873,7 +873,7 @@ td {
   vertical-align: middle;
 }
 th {
-  font-weight: 600;
+  font-weight: 700;
   background: var(--surface);
 }
 tr:last-child td {
@@ -920,11 +920,11 @@ tr:last-child td {
   margin: 0 0 24px;
 }
 .form-panel legend {
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 12px;
 }
 .form-note {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--muted);
   margin-block: 8px 16px;
 }
@@ -939,7 +939,7 @@ tr:last-child td {
   border: 1px solid var(--border);
   border-radius: 8px;
   display: block;
-  font-size: 14px;
+  font-size: 16px;
   cursor: pointer;
   line-height: 1.6;
 }
@@ -973,7 +973,7 @@ tr:last-child td {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  font-size: 14px;
+  font-size: 16px;
   padding-block: 10px;
 }
 .summary-row.total {
@@ -999,7 +999,7 @@ tr:last-child td {
   margin-bottom: 12px;
 }
 .step p {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--muted);
   margin-top: 8px;
 }
@@ -1012,7 +1012,7 @@ tr:last-child td {
 }
 .upload input {
   max-width: 100%;
-  font-size: 14px;
+  font-size: 16px;
   min-height: 44px;
 }
 .upload > svg {
@@ -1035,7 +1035,7 @@ tr:last-child td {
   display: flex;
   gap: 12px;
   align-items: flex-start;
-  font-size: 14px;
+  font-size: 16px;
   margin: 20px 0;
 }
 .check-field input {
@@ -1047,7 +1047,7 @@ tr:last-child td {
 }
 .error-text {
   color: var(--error);
-  font-size: 14px;
+  font-size: 16px;
   margin-bottom: 16px;
 }
 .success-panel {
@@ -1086,7 +1086,7 @@ tr:last-child td {
   margin: 24px 0;
 }
 .plan .price small {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 400;
   color: var(--muted);
 }
@@ -1158,7 +1158,7 @@ tr:last-child td {
   font-size: 24px;
 }
 .auction-data span {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--muted);
 }
 .bid-panel {
@@ -1199,7 +1199,7 @@ tr:last-child td {
   border: 1px solid var(--border);
   padding: 10px 16px;
   min-height: 44px;
-  font-size: 14px;
+  font-size: 16px;
 }
 .tab.active {
   background: var(--ink);
@@ -1219,7 +1219,7 @@ tr:last-child td {
 }
 .stat span {
   display: block;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--muted);
 }
 .stat strong {
@@ -1242,13 +1242,13 @@ tr:last-child td {
   gap: 12px;
   padding: 12px;
   margin-bottom: 4px;
-  font-size: 14px;
+  font-size: 16px;
   border-radius: 8px;
 }
 .account-sidebar a.active {
   background: var(--tint);
   color: var(--orange-text);
-  font-weight: 600;
+  font-weight: 700;
 }
 .dashboard-row {
   border-bottom: 1px solid var(--border);
@@ -1276,7 +1276,7 @@ tr:last-child td {
   font-size: 16px;
 }
 .dashboard-row p {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--muted);
   margin-top: 4px;
 }
@@ -1301,7 +1301,7 @@ tr:last-child td {
 }
 .visit p {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
   margin: 12px 0 20px;
 }
 .toolbar {
@@ -1340,7 +1340,7 @@ tr:last-child td {
 }
 .faq summary {
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   min-height: 44px;
 }
@@ -1362,7 +1362,7 @@ tr:last-child td {
   font-size: 18px;
 }
 .team-member p {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--muted);
   margin-top: 12px;
 }
@@ -1416,7 +1416,7 @@ dialog .field {
 }
 dialog p {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
 }
 dialog .actions {
   display: flex;
@@ -1432,7 +1432,7 @@ dialog .actions {
   z-index: 60;
   background: var(--ink);
   color: var(--white);
-  font-size: 14px;
+  font-size: 16px;
   padding: 14px 24px;
   border-radius: 8px;
   max-width: min(600px, calc(100vw - 32px));
@@ -1458,7 +1458,7 @@ dialog .actions {
   display: flex;
   align-items: center;
   gap: 16px;
-  font-size: 14px;
+  font-size: 16px;
 }
 .compare-tray .btn {
   min-height: 40px;
@@ -1468,7 +1468,7 @@ dialog .actions {
   align-items: center;
   gap: 8px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
   min-height: 44px;
   margin-bottom: 20px;
 }
@@ -1490,11 +1490,11 @@ dialog .actions {
   padding: 16px;
   background: var(--surface);
   margin-top: 16px;
-  font-size: 14px;
+  font-size: 16px;
 }
 .profile-name {
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 700;
 }
 .native-file {
   min-height: 44px;
@@ -1525,12 +1525,12 @@ dialog .actions {
   border: 1px solid var(--border);
   padding: 12px 16px;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--muted);
   margin-bottom: 24px;
 }
 .invoice {
-  font-size: 14px;
+  font-size: 16px;
 }
 .invoice > p {
   margin-top: 16px;
@@ -1555,7 +1555,7 @@ dialog .actions {
     gap: 16px;
   }
   .desktop-nav a {
-    font-size: 14px;
+    font-size: 16px;
   }
   .header-actions .desktop-only {
     display: none;
@@ -1744,11 +1744,11 @@ dialog .actions {
     display: none;
   }
   .lang-button {
-    font-size: 14px;
+    font-size: 16px;
     padding: 8px;
   }
   .demo-strip {
-    font-size: 14px;
+    font-size: 16px;
     padding: 4px 12px;
   }
   .hero-grid {
@@ -1776,7 +1776,7 @@ dialog .actions {
     object-position: center 55%;
   }
   .hero-media .photo-tag {
-    font-size: 14px;
+    font-size: 16px;
     bottom: 16px;
     inset-inline-start: 16px;
     padding: 8px 12px;
@@ -1799,7 +1799,7 @@ dialog .actions {
     margin-top: 20px;
   }
   .category-link {
-    font-size: 14px;
+    font-size: 16px;
     gap: 8px;
   }
   .category-link svg {
@@ -1828,7 +1828,7 @@ dialog .actions {
     padding: 12px;
   }
   .product-card h3 {
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.6;
     min-height: 44px;
   }
@@ -1837,13 +1837,13 @@ dialog .actions {
     margin: 8px 0;
   }
   .product-card .meta {
-    font-size: 14px;
+    font-size: 16px;
   }
   .product-card .part-no {
-    font-size: 14px;
+    font-size: 16px;
   }
   .badge {
-    font-size: 14px;
+    font-size: 16px;
     padding: 4px 8px;
   }
   .card-bottom {
@@ -1851,7 +1851,7 @@ dialog .actions {
     padding-top: 8px;
   }
   .card-bottom .link {
-    font-size: 14px;
+    font-size: 16px;
     gap: 4px;
   }
   .card-bottom .icon-button {
@@ -1868,7 +1868,7 @@ dialog .actions {
     margin-bottom: 20px;
   }
   .section-head .link {
-    font-size: 14px;
+    font-size: 16px;
   }
   .benefits {
     grid-template-columns: 1fr;
@@ -1898,7 +1898,7 @@ dialog .actions {
   }
   .footer-links {
     gap: 12px 20px;
-    font-size: 14px;
+    font-size: 16px;
   }
   .page-head {
     display: block;
@@ -1908,7 +1908,7 @@ dialog .actions {
     margin-top: 20px;
   }
   .page-head p {
-    font-size: 14px;
+    font-size: 16px;
   }
   .browse-layout {
     display: block;
@@ -1928,7 +1928,7 @@ dialog .actions {
   .results-toolbar {
     gap: 12px;
     flex-wrap: wrap;
-    font-size: 14px;
+    font-size: 16px;
   }
   .results-toolbar select {
     max-width: 180px;
@@ -1953,7 +1953,7 @@ dialog .actions {
   .spec-row {
     grid-template-columns: 112px 1fr;
     gap: 16px;
-    font-size: 14px;
+    font-size: 16px;
   }
   .detail-sections {
     margin-top: 32px;
@@ -1967,7 +1967,7 @@ dialog .actions {
   }
   .note {
     padding: 16px;
-    font-size: 14px;
+    font-size: 16px;
   }
   .form-panel {
     padding: 20px;
@@ -2034,7 +2034,7 @@ dialog .actions {
     font-size: 24px;
   }
   .stat span {
-    font-size: 14px;
+    font-size: 16px;
   }
   .route-list,
   .inventory-grid,
@@ -2061,7 +2061,7 @@ dialog .actions {
     max-width: calc(100% + 32px);
   }
   .account-sidebar a {
-    font-size: 14px;
+    font-size: 16px;
     padding: 12px;
   }
   .inline-form {
@@ -2082,13 +2082,13 @@ dialog .actions {
   }
   .text-page p,
   .text-page li {
-    font-size: 14px;
+    font-size: 16px;
   }
   .faq summary {
     font-size: 16px;
   }
   .faq p {
-    font-size: 14px;
+    font-size: 16px;
   }
   dialog {
     padding: 28px 20px;
@@ -2103,13 +2103,13 @@ dialog .actions {
     justify-content: space-between;
     padding: 10px 12px;
     gap: 8px;
-    font-size: 14px;
+    font-size: 16px;
   }
   #toast {
     bottom: 88px;
     max-width: calc(100vw - 32px);
     width: max-content;
-    font-size: 14px;
+    font-size: 16px;
     padding: 12px 16px;
   }
   #mobile-nav {
@@ -2129,7 +2129,7 @@ dialog .actions {
     align-items: center;
     gap: 4px;
     min-height: 48px;
-    font-size: 14px;
+    font-size: 16px;
     color: var(--muted);
   }
   #mobile-nav a[aria-current="page"] {
@@ -2140,7 +2140,7 @@ dialog .actions {
     height: 22px;
   }
   .sample-meta {
-    font-size: 14px;
+    font-size: 16px;
     padding: 10px 12px;
   }
 }
@@ -2164,7 +2164,7 @@ dialog .actions {
     grid-template-columns: 1fr;
   }
   .category-link {
-    font-size: 14px;
+    font-size: 16px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2248,7 +2248,7 @@ html[lang="en"] h1,
 html[lang="en"] h2,
 html[lang="en"] h3,
 html[lang="en"] h4 {
-  font-family: Archivo, Inter, Arial, sans-serif;
+  font-family: var(--font);
 }
 /* Marketplace layout */
 .site-header {
@@ -2261,7 +2261,7 @@ html[lang="en"] h4 {
   gap: 28px;
 }
 .desktop-nav a {
-  font-size: 15px;
+  font-size: 16px;
 }
 .header-actions .account-link {
   display: inline-flex;
@@ -2269,7 +2269,7 @@ html[lang="en"] h4 {
 .garage-header {
   padding: 8px 14px;
   min-height: 44px;
-  font-size: 14px;
+  font-size: 16px;
 }
 .market-intro {
   padding-top: 44px;
@@ -2284,7 +2284,7 @@ html[lang="en"] h4 {
 .intro-row h1 {
   font-size: 44px;
   white-space: pre-line;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
 }
 .intro-row p {
   color: var(--muted);
@@ -2310,7 +2310,7 @@ html[dir="rtl"] .intro-row h1 {
   height: 50px;
 }
 .market-search > .field > label {
-  font-size: 14px;
+  font-size: 16px;
 }
 .market-search > .field:first-child {
   align-self: end;
@@ -2333,7 +2333,7 @@ html[dir="rtl"] .intro-row h1 {
   padding: 9px 15px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 16px;
   white-space: nowrap;
   min-height: 44px;
 }
@@ -2362,7 +2362,7 @@ html[dir="rtl"] .intro-row h1 {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-size: 14px;
+  font-size: 16px;
 }
 .vehicle-actions {
   display: flex;
@@ -2400,10 +2400,10 @@ html[dir="rtl"] .intro-row h1 {
   margin: 9px 0 4px;
 }
 .product-card .part-no {
-  font-size: 14px;
+  font-size: 16px;
 }
 .card-fit {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--muted);
   margin-top: 4px;
   line-height: 1.6;
@@ -2417,7 +2417,7 @@ html[dir="rtl"] .intro-row h1 {
   align-items: center;
   gap: 6px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
 }
 .card-seller > svg {
   width: 15px;
@@ -2425,12 +2425,12 @@ html[dir="rtl"] .intro-row h1 {
 }
 .seller-rating {
   margin-inline-start: auto;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink);
 }
 .rating-star {
   color: var(--orange-text);
-  font-size: 15px;
+  font-size: 16px;
 }
 .card-bottom {
   margin-top: 8px;
@@ -2438,7 +2438,7 @@ html[dir="rtl"] .intro-row h1 {
   border-top: 0;
 }
 .card-bottom .link {
-  font-size: 14px;
+  font-size: 16px;
   min-height: 40px;
 }
 .card-bottom .icon-button {
@@ -2472,7 +2472,7 @@ html[dir="rtl"] .intro-row h1 {
 .filter-chips span {
   padding: 5px 12px;
   background: var(--surface);
-  font-size: 14px;
+  font-size: 16px;
   border-radius: 6px;
 }
 .filters {
@@ -2492,11 +2492,11 @@ html[dir="rtl"] .intro-row h1 {
   margin-bottom: 16px;
 }
 .filters .link {
-  font-size: 14px;
+  font-size: 16px;
 }
 .filters .input,
 .filters select {
-  font-size: 14px;
+  font-size: 16px;
 }
 .filter-toggle {
   display: none;
@@ -2515,7 +2515,7 @@ html[dir="rtl"] .intro-row h1 {
   font-size: 24px;
 }
 .sell-strip p {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--body);
   margin-top: 8px;
 }
@@ -2525,7 +2525,7 @@ html[dir="rtl"] .intro-row h1 {
 }
 .footer-links {
   gap: 20px;
-  font-size: 14px;
+  font-size: 16px;
 }
 .compact-detail {
   grid-template-columns: 1.1fr 1fr;
@@ -2547,7 +2547,7 @@ html[dir="rtl"] .intro-row h1 {
   display: flex;
   justify-content: space-between;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
   padding-top: 12px;
 }
 .compact-detail .part-title h1 {
@@ -2558,7 +2558,7 @@ html[dir="rtl"] .intro-row h1 {
 .car-line {
   color: var(--muted);
   margin-top: 10px;
-  font-size: 15px;
+  font-size: 16px;
 }
 .compact-detail .part-title .price {
   font-size: 36px;
@@ -2566,7 +2566,7 @@ html[dir="rtl"] .intro-row h1 {
 }
 .compact-detail .spec-row {
   padding-block: 10px;
-  font-size: 14px;
+  font-size: 16px;
 }
 .compact-detail .detail-actions {
   margin-top: 24px;
@@ -2575,7 +2575,7 @@ html[dir="rtl"] .intro-row h1 {
   flex: 1;
 }
 .fee-line {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--muted);
   margin-top: 16px;
 }
@@ -2589,7 +2589,7 @@ html[dir="rtl"] .intro-row h1 {
   margin-bottom: 16px;
 }
 .detail-sections p {
-  font-size: 14px;
+  font-size: 16px;
 }
 .detail-seller {
   padding-top: 20px;
@@ -2608,11 +2608,11 @@ html[dir="rtl"] .intro-row h1 {
 .detail-seller > a:first-child > span:last-child {
   display: flex;
   flex-direction: column;
-  font-size: 14px;
+  font-size: 16px;
   gap: 4px;
 }
 .detail-seller .link {
-  font-size: 14px;
+  font-size: 16px;
 }
 .yard-mark {
   width: 48px;
@@ -2622,10 +2622,7 @@ html[dir="rtl"] .intro-row h1 {
   justify-content: center;
   background: var(--surface);
   color: var(--ink);
-  font:
-    700 15px Inter,
-    Arial,
-    sans-serif;
+  font: 700 16px var(--font);
   border: 1px solid var(--border);
   border-radius: 10px;
   flex: none;
@@ -2656,14 +2653,14 @@ html[dir="rtl"] .intro-row h1 {
   line-height: 1.5;
 }
 .yard-card p {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--muted);
   margin-top: 4px;
 }
 .yard-card-info {
   display: flex;
   justify-content: space-between;
-  font-size: 14px;
+  font-size: 16px;
   margin-top: 24px;
 }
 .yard-tags {
@@ -2673,13 +2670,13 @@ html[dir="rtl"] .intro-row h1 {
   margin-block: 16px;
 }
 .yard-tags span {
-  font-size: 14px;
+  font-size: 16px;
   background: var(--surface);
   padding: 4px 8px;
   border-radius: 4px;
 }
 .yard-card .link {
-  font-size: 14px;
+  font-size: 16px;
 }
 .yard-profile {
   display: flex;
@@ -2699,7 +2696,7 @@ html[dir="rtl"] .intro-row h1 {
   flex-wrap: wrap;
   border-block: 1px solid var(--border);
   padding-block: 16px;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--body);
 }
 .review-row {
@@ -2711,7 +2708,7 @@ html[dir="rtl"] .intro-row h1 {
 }
 .review-row p {
   width: 100%;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--body);
 }
 .vin-vehicle {
@@ -2738,7 +2735,7 @@ html[dir="rtl"] .intro-row h1 {
 }
 #vin-number {
   direction: ltr;
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--font);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -2769,14 +2766,14 @@ html[dir="rtl"] .intro-row h1 {
   padding-block: 24px;
 }
 .text-page section p {
-  font-size: 14px;
+  font-size: 16px;
 }
 .account-sidebar a {
   min-height: 48px;
 }
 .badge {
   padding: 4px 9px;
-  font-size: 14px;
+  font-size: 16px;
 }
 .page-head h1 {
   font-size: 36px;
@@ -2791,7 +2788,7 @@ html[dir="rtl"] .intro-row h1 {
   font-size: 26px;
 }
 .btn {
-  font-size: 14px;
+  font-size: 16px;
 }
 .icon-button svg {
   stroke-width: 1.8;
@@ -2808,7 +2805,7 @@ html[dir="rtl"] .intro-row h1 {
     gap: 18px;
   }
   .desktop-nav a {
-    font-size: 14px;
+    font-size: 16px;
   }
   .garage-header {
     display: none;
@@ -2901,7 +2898,7 @@ html[dir="rtl"] .intro-row h1 {
     letter-spacing: 0;
   }
   .intro-row p {
-    font-size: 14px;
+    font-size: 16px;
     margin-top: 6px;
   }
   .market-search {
@@ -2917,11 +2914,11 @@ html[dir="rtl"] .intro-row h1 {
     min-height: 46px;
   }
   .market-search .field > label {
-    font-size: 14px;
+    font-size: 16px;
   }
   .market-search .input,
   .market-search select {
-    font-size: 14px;
+    font-size: 16px;
     min-height: 46px;
   }
   .market-categories {
@@ -2930,7 +2927,7 @@ html[dir="rtl"] .intro-row h1 {
   }
   .category-pill {
     padding: 8px 12px;
-    font-size: 14px;
+    font-size: 16px;
   }
   .vehicle-bar {
     padding: 14px 12px;
@@ -2939,11 +2936,11 @@ html[dir="rtl"] .intro-row h1 {
     flex-wrap: wrap;
   }
   .vehicle-bar > div:first-of-type {
-    font-size: 14px;
+    font-size: 16px;
     max-width: calc(100% - 40px);
   }
   .vehicle-bar .small {
-    font-size: 14px;
+    font-size: 16px;
   }
   .vehicle-actions {
     margin-inline-start: 38px;
@@ -2951,7 +2948,7 @@ html[dir="rtl"] .intro-row h1 {
   }
   .vehicle-actions .btn {
     min-height: 40px;
-    font-size: 14px;
+    font-size: 16px;
     padding: 8px 12px;
   }
   .vehicle-actions .icon-button {
@@ -2981,38 +2978,38 @@ html[dir="rtl"] .intro-row h1 {
     padding: 12px 0 0;
   }
   .product-card h3 {
-    font-size: 14px;
+    font-size: 16px;
     min-height: 44px;
     margin-top: 8px;
     line-height: 1.6;
   }
   .card-fit {
-    font-size: 14px;
+    font-size: 16px;
     min-height: 32px;
   }
   .product-card .part-no {
-    font-size: 14px;
+    font-size: 16px;
   }
   .product-card .price {
     font-size: 20px;
     margin: 6px 0;
   }
   .card-seller {
-    font-size: 14px;
+    font-size: 16px;
     gap: 4px;
   }
   .rating-star {
-    font-size: 14px;
+    font-size: 16px;
   }
   .card-seller > svg {
     width: 13px;
     height: 13px;
   }
   .card-bottom .link {
-    font-size: 14px;
+    font-size: 16px;
   }
   .badge {
-    font-size: 14px;
+    font-size: 16px;
     padding: 4px 8px;
   }
   .yards-grid {
@@ -3042,14 +3039,14 @@ html[dir="rtl"] .intro-row h1 {
   }
   .yard-profile > .btn {
     margin-inline-start: 80px;
-    font-size: 14px;
+    font-size: 16px;
     min-height: 44px;
   }
   .yard-profile p {
-    font-size: 14px;
+    font-size: 16px;
   }
   .yard-profile-meta {
-    font-size: 14px;
+    font-size: 16px;
     gap: 16px;
   }
   .filters {
@@ -3064,21 +3061,21 @@ html[dir="rtl"] .intro-row h1 {
     padding-inline: 16px;
   }
   .results-search .input {
-    font-size: 14px;
+    font-size: 16px;
   }
   .results-toolbar {
-    font-size: 14px;
+    font-size: 16px;
     gap: 10px;
   }
   .results-toolbar select {
-    font-size: 14px;
+    font-size: 16px;
     max-width: 164px;
   }
   .page-head h1 {
     font-size: 28px;
   }
   .page-head > .head-actions .btn {
-    font-size: 14px;
+    font-size: 16px;
     min-height: 44px;
   }
   .section-head h2 {
@@ -3095,7 +3092,7 @@ html[dir="rtl"] .intro-row h1 {
     font-size: 22px;
   }
   .sell-strip p {
-    font-size: 14px;
+    font-size: 16px;
   }
   .site-footer {
     padding: 28px 0;
@@ -3103,7 +3100,7 @@ html[dir="rtl"] .intro-row h1 {
   }
   .footer-links {
     justify-content: center;
-    font-size: 14px;
+    font-size: 16px;
     gap: 12px 20px;
   }
   .compact-detail {
@@ -3127,7 +3124,7 @@ html[dir="rtl"] .intro-row h1 {
     flex-basis: auto;
   }
   .car-line {
-    font-size: 14px;
+    font-size: 16px;
   }
   .detail-seller {
     gap: 12px;
@@ -3140,10 +3137,10 @@ html[dir="rtl"] .intro-row h1 {
     font-size: 20px;
   }
   .photo-caption {
-    font-size: 14px;
+    font-size: 16px;
   }
   .fee-line {
-    font-size: 14px;
+    font-size: 16px;
   }
   .warehouse-service {
     grid-template-columns: 1fr;
@@ -3165,7 +3162,7 @@ html[dir="rtl"] .intro-row h1 {
     height: 44px;
   }
   .detail-seller .small {
-    font-size: 14px;
+    font-size: 16px;
   }
   .vehicle-monogram {
     width: 48px;
@@ -3181,7 +3178,7 @@ html[dir="rtl"] .intro-row h1 {
     gap: 0;
   }
   dialog .tab {
-    font-size: 14px;
+    font-size: 16px;
   }
   .form-layout .fee-summary {
     margin-top: 0;
@@ -3199,7 +3196,7 @@ html[dir="rtl"] .intro-row h1 {
     height: 135px;
   }
   .product-card h3 {
-    font-size: 14px;
+    font-size: 16px;
   }
   .card-seller {
     flex-wrap: wrap;
@@ -3212,7 +3209,7 @@ html[dir="rtl"] .intro-row h1 {
     font-size: 27px;
   }
   .card-bottom .link {
-    font-size: 14px;
+    font-size: 16px;
   }
 }
 
@@ -3356,3 +3353,212 @@ html[dir="rtl"] input[dir="ltr"]:placeholder-shown {
     flex-basis: 100%;
   }
 }
+
+/* ---------- type: Almarai everywhere, nothing under 16 px ---------- */
+h1 { font-size: 44px; font-weight: 800; }
+h2 { font-size: 30px; font-weight: 800; }
+.page-head h1 { font-size: 42px; }
+.page-head p { font-size: 18px; margin-top: 8px; }
+.btn, .input, select, textarea { font-size: 17px; }
+.input, select { min-height: 52px; }
+.btn { min-height: 52px; padding-inline: 24px; }
+.btn.small { min-height: 44px; padding-inline: 18px; font-size: 16px; }
+.desktop-nav a { font-size: 17px; }
+.link { font-weight: 700; }
+html[dir="rtl"] .link svg { transform: scaleX(-1); }
+bdi { white-space: nowrap; }
+
+/* home: one part, one promise, one search */
+.home-hero { background: #f6f4f2; padding-block: 24px 40px; }
+.hero-row { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 24px; }
+.hero-text h1 { font-size: 68px; line-height: 1.25; white-space: pre-line; }
+html[lang="en"] .hero-text h1 { font-size: 58px; }
+.hero-text p { font-size: 21px; color: var(--body); margin-top: 16px; }
+.hero-part img { width: 100%; max-height: 360px; object-fit: contain; }
+.home-hero .market-search { background: var(--white); padding: 20px; border-radius: 16px; box-shadow: 0 10px 30px rgb(17 17 17 / 0.07); }
+.market-search > .field:first-child .input, .market-search .btn { height: 56px; }
+.market-search .input, .market-search select { min-height: 56px; }
+.market-search .btn { min-width: 128px; font-size: 18px; }
+.search-box svg { top: 50%; margin-top: -12px; }
+
+/* categories by photo */
+.category-tiles { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px; margin-bottom: 28px; }
+.category-tile { display: block; text-align: center; font-weight: 700; font-size: 17px; }
+.category-tile img { width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; background: #f4f3f0; border-radius: 14px; margin-bottom: 10px; }
+.vehicle-bar { padding: 20px 24px; border-radius: 14px; margin-bottom: 0; }
+.vehicle-bar strong { font-size: 18px; }
+.browse-layout { margin-top: 28px; }
+
+/* part cards: photo, name, car, price */
+.card-photo { position: relative; }
+.card-photo .badge { position: absolute; bottom: 10px; inset-inline-start: 10px; }
+.product-card .card-save { top: 10px; inset-inline-end: 10px; min-width: 44px; min-height: 44px; }
+.product-card { display: flex; flex-direction: column; }
+.card-body { flex: 1; display: flex; flex-direction: column; padding: 14px 0 0; }
+.product-card h3 { font-size: 19px; margin: 0; min-height: 0; line-height: 1.5; }
+.card-fit { margin-top: 2px; min-height: 0; line-height: 1.65; }
+.card-price { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 6px; }
+.product-card .price { font-size: 25px; font-weight: 800; margin: 0; }
+.card-price .icon-button { border: 0; color: var(--body); }
+.card-price .icon-button[aria-pressed="true"] { color: var(--orange-text); }
+.card-seller { min-height: 44px; }
+.card-seller > svg { width: 18px; height: 18px; }
+.products { gap: 36px 24px; }
+
+/* auction: the car is the page */
+.auction-feature { display: grid; grid-template-columns: 1.45fr 1fr; border-radius: 16px; background: #f4f3f0; border: 0; }
+.auction-cover { display: block; min-width: 0; }
+.auction-feature img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.auction-feature .content { padding: 40px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.auction-feature h2 { font-size: 34px; line-height: 1.45; }
+.auction-feature .btn { width: 100%; }
+.auction-kicker { color: var(--orange-text); font-weight: 700; margin-bottom: 8px; }
+.auction-data { gap: 12px 40px; margin: 28px 0; }
+.auction-data strong { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.auction-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; }
+.auction-notes svg { width: 30px; height: 30px; color: var(--orange-text); }
+.auction-notes h3 { margin-top: 10px; }
+.auction-notes p { color: var(--body); margin-top: 4px; }
+.bid-panel { position: sticky; top: 112px; border-radius: 16px; }
+.bid-panel .big { font-size: 46px; font-weight: 800; margin-top: 4px; }
+
+/* yards: their own parts instead of initials */
+.yard-card { padding: 0; overflow: hidden; border-radius: 16px; }
+.yard-photos { display: grid; grid-template-columns: repeat(3, 1fr); background: #f4f3f0; }
+.yard-photos img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.yard-card-body { padding: 20px 24px 24px; }
+.yard-card h3 { font-size: 21px; }
+.yard-card p { font-size: 16px; }
+.yard-card .yard-line { display: flex; justify-content: space-between; color: var(--ink); margin-top: 12px; }
+.yard-mark svg { width: 26px; height: 26px; }
+.yard-mark.large svg { width: 42px; height: 42px; }
+
+/* percentages read as numbers, not as small print */
+.choice { border-radius: 12px; }
+.choice strong { font-size: 38px; font-weight: 800; line-height: 1.3; }
+.choice:has(input:checked) strong { color: var(--orange-text); }
+.pct { display: inline-block; min-width: 72px; font-size: 24px; font-weight: 800; }
+td, th { font-size: 17px; }
+
+/* tabs as one control */
+.tabs { display: inline-flex; gap: 4px; padding: 5px; border: 0; border-radius: 14px; background: var(--surface); max-width: 100%; }
+.owner-bar .tabs { padding: 5px; }
+.tab { border: 0; background: transparent; border-radius: 10px; min-height: 46px; padding: 10px 20px; display: inline-flex; align-items: center; justify-content: center; }
+.tab.active { background: var(--ink); }
+
+/* packages line up, one button leads */
+.plan { border-radius: 16px; }
+.plan .badge { position: absolute; top: -16px; inset-inline-start: 28px; margin: 0; background: var(--orange); color: var(--ink); }
+.plan .price { font-size: 44px; font-weight: 800; margin: 12px 0; white-space: nowrap; }
+.plan .price small { font-size: 17px; }
+.plans { align-items: stretch; margin-top: 16px; }
+
+.steps { gap: 16px; margin-block: 24px; }
+.step { border: 0; padding: 0; }
+.step b { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--orange-soft); font-size: 18px; margin-bottom: 8px; }
+.warehouse-photo img { height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+
+.sell-strip { padding: 40px; border-radius: 16px; }
+.sell-strip h2 { font-size: 30px; }
+.sell-strip p { font-size: 18px; }
+.upload { padding: 28px 20px; border-radius: 12px; position: relative; }
+.upload-button { margin: 16px 0 4px; cursor: pointer; background: var(--white); }
+.upload:focus-within .upload-button { outline: 2px solid var(--ink); outline-offset: 3px; }
+.field-name { font-weight: 700; }
+.check-field input { width: 22px; height: 22px; margin-top: 3px; }
+.spec-row { font-size: 17px; padding-block: 13px; }
+.compact-detail .part-title h1 { font-size: 40px; }
+.compact-detail .part-title .price { font-size: 42px; font-weight: 800; }
+.car-line { font-size: 18px; }
+.detail-seller .yard-mark { color: var(--orange-text); }
+.empty { border-radius: 16px; }
+
+@media (max-width: 1100px) {
+  .hero-text h1 { font-size: 52px; }
+  html[lang="en"] .hero-text h1 { font-size: 44px; }
+  .auction-feature .content { padding: 28px; }
+  .auction-feature h2 { font-size: 28px; }
+  .product-card .photo { height: auto; }
+}
+@media (max-width: 900px) {
+  .category-tiles { display: flex; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding-inline: 20px; gap: 12px; }
+  .category-tiles::-webkit-scrollbar { display: none; }
+  .category-tile { flex: 0 0 116px; }
+  .auction-feature { grid-template-columns: 1fr; }
+  .auction-notes { gap: 24px; }
+  .part-layout.auction-layout { grid-template-columns: 1fr; }
+  .bid-panel { position: static; }
+  .fee-summary { grid-row: auto; }
+  .plan .price { font-size: 32px; }
+}
+@media (max-width: 640px) {
+  h2, .section-head h2, .sell-strip h2 { font-size: 25px; }
+  .page-head h1 { font-size: 31px; line-height: 1.45; }
+  .page-head p { font-size: 17px; }
+  .home-hero { padding-block: 20px 24px; }
+  .hero-row { grid-template-columns: 1.6fr 1fr; gap: 8px; margin-bottom: 20px; }
+  .hero-text h1, html[lang="en"] .hero-text h1 { font-size: 34px; }
+  .hero-text p { font-size: 17px; margin-top: 8px; }
+  .hero-part { align-self: center; }
+  .hero-part img { height: auto; max-height: none; aspect-ratio: 1; object-fit: cover; }
+  .home-hero .market-search { padding: 14px; }
+  .market-search .btn { height: 54px; min-height: 54px; }
+  .category-tiles { margin-inline: -16px; padding-inline: 16px; }
+  .category-tile { flex-basis: 104px; font-size: 16px; }
+  .vehicle-bar { padding: 16px; }
+  .vehicle-bar strong { font-size: 17px; }
+  .products, .results .products { gap: 28px 14px; }
+  .card-photo .badge { bottom: 8px; inset-inline-start: 8px; }
+  .product-card .card-save { top: 6px; inset-inline-end: 6px; min-width: 44px; min-height: 44px; }
+  .product-card h3 { font-size: 17px; min-height: 0; margin: 0; }
+  .product-card .price { font-size: 21px; margin: 0; }
+  .card-fit { min-height: 0; }
+  .auction-feature .content { padding: 22px 20px 24px; }
+  .auction-feature h2 { font-size: 25px; }
+  .auction-data { gap: 12px 28px; margin: 20px 0; }
+  .auction-data strong { font-size: 23px; }
+  .auction-notes { grid-template-columns: 1fr; }
+  .bid-panel .big { font-size: 40px; }
+  .yard-card-body { padding: 16px 20px 20px; }
+  .choice strong { font-size: 32px; }
+  .plans { gap: 28px; }
+  .plan .price { font-size: 40px; }
+  .tabs, .owner-bar .tabs { display: flex; }
+  .tab { flex: 1; padding: 10px 8px; }
+  .steps { grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+  .step h3 { font-size: 17px; }
+  .sell-strip { padding: 28px 24px; align-items: stretch; }
+  .compact-detail .part-title h1 { font-size: 31px; }
+  .compact-detail .part-title .price { font-size: 36px; }
+  .detail-actions .primary { flex-basis: auto; }
+  .footer-links { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 4px 20px; }
+  .footer-links a { min-height: 40px; display: flex; align-items: center; }
+  #mobile-nav a[aria-current="page"] { font-weight: 700; }
+  .stat span { min-height: 54px; }
+}
+@media (max-width: 360px) {
+  .hero-text h1, html[lang="en"] .hero-text h1 { font-size: 29px; }
+  .step h3 { font-size: 16px; }
+}
+.native-file.sr-only { width: 1px; min-width: 0; max-width: 1px; min-height: 0; height: 1px; }
+.filters { padding: 0; padding-inline-end: 24px; }
+.seller-rating { margin-inline: auto -8px; }
+.hero-row { min-height: 340px; }
+@media (max-width: 640px) {
+  .hero-row { min-height: 0; }
+  .filters { padding: 20px; }
+  .results-toolbar:has(#sort) > span { flex-basis: 100%; }
+  .results-toolbar:has(#sort) > .btn, .results-toolbar:has(#sort) > select { flex: 1; max-width: none; min-height: 52px; }
+  .owner-bar .tabs { width: 100%; }
+  .owner-bar .tab { padding-inline: 6px; white-space: nowrap; }
+}
+.part-layout.auction-layout > * { min-width: 0; }
+.photo-picks button { flex: 1 1 0; min-width: 0; max-width: 112px; }
+.photo-picks img { width: 100%; height: auto; }
+.upload-button:has(+ .native-file:focus-visible) { outline: 3px solid #111; outline-offset: 3px; }
+@media (min-width: 641px) and (max-width: 1000px) {
+  .plan .price small { display: block; margin-top: 4px; }
+  .plans > *, .plan { min-width: 0; }
+  .plan .btn { padding-inline: 8px; }
+}
+@media (max-width: 480px) { .part-layout.auction-layout { grid-template-columns: minmax(0, 1fr); } }
