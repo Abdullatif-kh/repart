@@ -1,7 +1,7 @@
 // Offline cache. Everything the site uses is stored on the first visit, so it keeps working
-// without a connection. Change VERSION to drop the whole cache.
+// without a connection. VERSION is the number of the release (see VERSIONING.md); a new one replaces the cache.
 
-const VERSION = "repart-v6";
+const VERSION = "repart-1.3.0";
 const FILES = [
   "./",
   "index.html",
@@ -9,9 +9,11 @@ const FILES = [
   "assets/css/fonts.css",
   "assets/css/styles.css",
   "assets/js/catalogue.js",
+  "assets/js/motion.js",
   "assets/js/app.js",
-  "assets/brand/logo.png",
-  "assets/brand/logo-reversed.png",
+  "assets/vendor/photoswipe/photoswipe.umd.min.js",
+  "assets/vendor/photoswipe/photoswipe.css",
+  "assets/brand/logo.webp",
   "assets/brand/app-icon.png",
   "assets/brand/favicon.svg",
   "assets/brand/favicon-32.png",
@@ -22,8 +24,8 @@ const FILES = [
 const PHOTOS = [
   "alternator", "caliper", "clutch", "compressor", "connector", "control-arm", "ecu-2", "ecu", "engine-new",
   "fuel-pump", "headlight", "camry", "camry-front", "elantra", "hilux", "hilux-front", "hilux-rear", "kia-headlamp", "mirror", "oil-filter", "radiator", "spark-plugs", "starter",
-  "steering-rack", "suspension", "thermostat", "throttle", "timing-belt", "wheel-2", "wheel", "yard-lane", "hero-car", "hero-car-small",
-].map((n) => `assets/parts/${n}.webp`);
+  "steering-rack", "suspension", "thermostat", "throttle", "timing-belt", "wheel-2", "wheel", "yard-lane", "hero-car",
+].flatMap((n) => [`assets/parts/${n}-small.webp`, `assets/parts/${n}.webp`]);
 
 self.addEventListener("install", (e) => {
   // The page files must be cached; the photos are fetched too but do not block installation.

@@ -2,7 +2,8 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="format-detection" content="telephone=no,date=no,address=no,email=no" />
     <meta name="theme-color" content="#FF5A1F" />
     <meta
       name="description"
@@ -14,12 +15,31 @@
     <link rel="apple-touch-icon" href="assets/brand/app-icon.png?v=2" />
     <link rel="preload" href="assets/fonts/almarai-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/almarai-800.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      /* The loading screen. It is part of the page itself, so it is the first thing painted. motion.js draws
+         the mark as the first photos arrive, then removes it. It also leaves by itself after 9 seconds. */
+      #splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #fff; animation: splash-gone 0.3s 9s forwards; }
+      #splash svg { width: 104px; height: 104px; animation: splash-in 0.3s 0.12s backwards; }
+      #splash path { fill: none; stroke: #ff5a1f; stroke-width: 140; stroke-linecap: round; stroke-linejoin: round; }
+      #splash .track { stroke: #eceef0; }
+      #splash .draw { stroke-dasharray: 1 2; stroke-dashoffset: 0.96; transition: stroke-dashoffset 0.45s cubic-bezier(0.23, 1, 0.32, 1); animation: splash-creep 5s 0.2s ease-out both; }
+      @keyframes splash-creep { from { stroke-dashoffset: 0.96; } to { stroke-dashoffset: 0.7; } }
+      @keyframes splash-in { from { opacity: 0; } }
+      @keyframes splash-gone { to { opacity: 0; visibility: hidden; } }
+    </style>
     <link rel="stylesheet" href="assets/css/fonts.css" />
     <link rel="stylesheet" href="assets/css/styles.css" />
     <script defer src="assets/js/catalogue.js"></script>
+    <script defer src="assets/js/motion.js"></script>
     <script defer src="assets/js/app.js"></script>
   </head>
   <body>
+    <div id="splash" role="status" aria-label="RePart: loading, جاري التحميل">
+      <svg viewBox="0 0 790 893" aria-hidden="true">
+        <path class="track" d="M395 795H207A110 110 0 0 1 97 685V208A110 110 0 0 1 207 98H590A128.5 128.5 0 0 1 590 355H398A80 80 0 0 0 344 494L682 795" />
+        <path class="draw" pathLength="1" d="M395 795H207A110 110 0 0 1 97 685V208A110 110 0 0 1 207 98H590A128.5 128.5 0 0 1 590 355H398A80 80 0 0 0 344 494L682 795" />
+      </svg>
+    </div>
     <a class="skip" href="#main">تجاوز إلى المحتوى</a>
     <header id="header"></header>
     <main id="main" tabindex="-1"></main>
@@ -31,6 +51,6 @@
       <button id="modal-close" class="icon-button close" type="button" aria-label="Close"></button>
       <div id="modal-content"></div>
     </dialog>
-    <noscript>This demo needs JavaScript. يحتاج هذا العرض إلى تشغيل JavaScript.</noscript>
+    <noscript><style>#splash { display: none; }</style>This demo needs JavaScript. يحتاج هذا العرض إلى تشغيل JavaScript.</noscript>
   </body>
 </html>

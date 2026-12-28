@@ -151,8 +151,13 @@ const icons = {
   engine: '<path d="M3 9h4l3-4h7v4h4v10H7v-4H3V9ZM11 2h6M1 8v8"/>',
 };
 const I = (name) => `<svg class="i-${name}" viewBox="0 0 24 24" aria-hidden="true">${icons[name] || icons.box}</svg>`;
-const image = (file, alt, cls = "", eager = false) =>
-  `<img src="${file.startsWith("data:image/") ? file : "assets/parts/" + file + ".webp"}" alt="${E(alt)}" width="1200" height="900" class="${cls}" ${eager ? 'fetchpriority="high"' : 'loading="eager"'} decoding="async">`;
+// Cards use the 640 px copy of a photo. The large one is only fetched where it is shown large, and the
+// small copy stands in for it until it arrives.
+const image = (file, alt, cls = "", large = false) => {
+  if (file.startsWith("data:image/")) return `<img src="${file}" alt="${E(alt)}" width="1200" height="900" class="${cls}">`;
+  const url = "assets/parts/" + file;
+  return `<img src="${url}${large ? "" : "-small"}.webp" alt="${E(alt)}" width="1200" height="900" class="${cls}" ${large ? `fetchpriority="high" style="background-image:url(${url}-small.webp)"` : ""} decoding="async">`;
+};
 const badge = (g, extra = "") =>
   `<span class="badge ${g}">${gradeLabel(g)}${extra ? " " + extra : ""}</span>`;
 const B = (text, action, cls = "primary", data = "") =>
@@ -262,7 +267,7 @@ function nav() {
       ["auctions", T("Auctions", "المزادات")],
     ],
     v = state.vehicle,
-    logo = (w, h) => a("home", `<img src="assets/brand/logo.png" alt="RePart" width="${w}" height="${h}">`, "brand"),
+    logo = (w, h) => a("home", `<img src="assets/brand/logo.webp" alt="RePart" width="${w}" height="${h}">`, "brand"),
     carButton = (cls) =>
       `<button type="button" class="${cls} ${v ? "set" : ""}" data-action="manual-car">${I("car")}<span>${v ? `${carName(v)} <bdi>${E(v.year)}</bdi>` : T("Choose your car", "حدد سيارتك")}</span></button>`;
   document.documentElement.lang = lang;
@@ -404,7 +409,7 @@ function home() {
     head = (h, route, l) => `<div class="section-head"><h2>${h}</h2>${route ? a(route, l + I("arrow"), "link") : ""}</div>`,
     all = T("View all", "عرض الكل");
   return `<section class="hero"><div class="container hero-grid"><div class="hero-words"><h1>${T("Your part,\nbefore the trip", "قطعتك\nقبل المشوار")}</h1><p>${T("Search the yards from where you are.", "دوّر في التشاليح وأنت في مكانك.")}</p></div>${finder("home-finder")}${carMap()}</div></section>
-<section class="container section">${head(T("Choose the part", "اختار القطعة"))}<div class="category-tiles">${[
+<section class="home-section container section">${head(T("Choose the part", "اختار القطعة"))}<div class="category-tiles">${[
     ["electrical", "alternator"],
     ["engine", "spark-plugs"],
     ["cooling", "radiator"],
@@ -416,27 +421,27 @@ function home() {
   ]
     .map(([c, photo]) => a("parts?category=" + c, `${image(photo, "")}<strong>${category(c)}</strong><span>${partCount(tally("category", c))}</span>`, "category-tile"))
     .join("")}</div></section>
-<section class="container section">${head(T("Latest parts", "أحدث القطع"), "parts", all)}<div class="products view-grid">${live.slice(0, 8).map(productCard).join("")}</div></section>
-<section class="band"><div class="container section">${head(T("How it works", "كيف تشتري؟"))}<ol class="how">${[
+<section class="home-section container section">${head(T("Latest parts", "أحدث القطع"), "parts", all)}<div class="products view-grid">${live.slice(0, 8).map(productCard).join("")}</div></section>
+<section class="band"><div class="home-section container section">${head(T("How it works", "كيف تشتري؟"))}<ol class="how">${[
     ["car", T("Choose your car", "حدد سيارتك"), T("Make, model and year. You see only what is listed for it.", "الشركة والموديل والسنة. يطلع لك المدرج لها بس.")],
     ["chat", T("Ask the seller", "كلم البائع"), T("Ask if it is there, or offer your own price.", "اسأله إذا متوفرة، أو اعرض سعرك.")],
     ["pin", T("Go once", "رح مرة وحدة"), T("You already know the price, the condition and the place.", "وأنت عارف السعر والحالة والمكان.")],
   ]
     .map(([i, h, d]) => `<li>${I(i)}<h3>${h}</h3><p>${d}</p></li>`)
     .join("")}</ol></div></section>
-<section class="container section">${head(T("Browse by yard", "تصفح التشاليح"), "yards", all)}<div class="yards-grid">${yards.slice(0, 3).map(yardCard).join("")}</div></section>
-<section class="auction-band"><div class="container section">${head(T("Open auctions now", "مزادات مفتوحة الحين"), "auctions", all)}<div class="auction-rows">${AUCTIONS.map(
+<section class="home-section container section">${head(T("Browse by yard", "تصفح التشاليح"), "yards", all)}<div class="yards-grid">${yards.slice(0, 3).map(yardCard).join("")}</div></section>
+<section class="auction-band"><div class="home-section container section">${head(T("Open auctions now", "مزادات مفتوحة الحين"), "auctions", all)}<div class="auction-rows">${AUCTIONS.map(
     (x) =>
       `<a href="#auction/${x.id}" class="auction-row"><span class="row-name"><strong>${x.name()}</strong><span>${city(x.city)}</span></span><span><small>${T("Time left", "باقي")}</small><strong data-countdown="${auctionEnds(x)}"></strong></span><span><small>${T("Current bid", "وصل السوم")}</small><strong>${SAR(auctionValue(x))}</strong></span>${I("arrow")}</a>`,
   ).join("")}</div></div></section>
-<section class="container section">${head(T("Have something to sell?", "عندك شي تبيعه؟"))}<div class="paths">${[
+<section class="home-section container section">${head(T("Have something to sell?", "عندك شي تبيعه؟"))}<div class="paths">${[
     ["sell", "box", T("A part", "قطعة"), T("Keep it with you or store it with us.", "تبقى عندك، أو نخزنها لك.")],
     ["sell?mode=car", "car", T("A damaged car", "سيارة مصدومة"), T("It is inspected, then opens for bids.", "تنفحص، وبعدها تدخل المزاد.")],
     ["plans", "warehouse", T("A whole yard", "تشليح كامل"), T("Packages by the size of your stock.", "باقات على قد مخزونك.")],
   ]
     .map(([r, i, h, d]) => a(r, `${I(i)}<strong>${h}</strong><span>${d}</span>${I("arrow")}`, "path"))
     .join("")}</div></section>
-<section class="container section home-faq">${head(T("Common questions", "أسئلة تتكرر"), "help", T("Help", "المساعدة"))}<div>${faqItems().slice(0, 3).map(faqRow).join("")}</div></section>`;
+<section class="home-section container section home-faq">${head(T("Common questions", "أسئلة تتكرر"), "help", T("Help", "المساعدة"))}<div>${faqItems().slice(0, 3).map(faqRow).join("")}</div></section>`;
 }
 function filterParts(q) {
   let result = parts().filter((p) => p.available !== false);
@@ -532,7 +537,7 @@ function partPage(p) {
     saved = state.favorites.includes(p.id),
     compared = state.compare.includes(p.id),
     contact = (cls) => B(I("chat") + T("Contact the seller", "تواصل مع البائع"), "reserve", "primary big " + cls, `data-id="${p.id}" ${gone ? "disabled" : ""}`);
-  return `<section class="container part-page"><nav class="breadcrumbs" aria-label="${T("You are here", "مكانك")}">${a("parts", T("Parts", "القطع"))}${I("chevron")}${a("parts?category=" + p.category, category(p.category))}</nav><div class="part-layout"><figure class="part-image"><button type="button" class="zoom-photo" data-action="zoom-photo" data-id="${p.id}" aria-label="${T("Enlarge photo", "تكبير الصورة")}">${image(p.image, title(p), "", true)}<span class="zoom-hint">${I("search")}</span></button></figure><div class="part-title"><h1>${E(title(p))}</h1><p class="car-line">${carName(p)}${T(", ", "، ")}${years(p)}</p><p class="price">${SAR(p.price)}</p><p class="price-lines">${f.buyer ? `${T("With the RePart fee you pay", "مع رسوم RePart تدفع")} <strong>${SAR(f.total)}</strong>` : T("No fee on the buyer", "بدون رسوم على المشتري")}</p><div class="fit-box ${v ? (fits ? "yes" : "no") : ""}">${I(v ? (fits ? "check" : "info") : "car")}<div><strong>${v ? (fits ? T("Listed for your car", "مدرجة لسيارتك") : T("Not listed for your car", "مو مدرجة لسيارتك")) : T("Does it fit your car?", "تركب على سيارتك؟")}</strong><p>${v ? `${carName(v)} <bdi>${E(v.year)}</bdi>` : T("Compare the car and the part number.", "طابق السيارة ورقم القطعة.")}</p></div>${B(T("Check", "تأكد"), "fitment", "secondary small", `data-id="${p.id}"`)}</div>${contact("wide contact")}<div class="side-actions">${B(I("heart") + (saved ? T("Saved", "محفوظة") : T("Save", "احفظها")), "favorite", "quiet", `data-id="${p.id}" aria-pressed="${saved}"`)}${B(I("compare") + (compared ? T("In comparison", "في المقارنة") : T("Compare", "قارنها")), "compare", "quiet", `data-id="${p.id}" aria-pressed="${compared}"`)}</div>${
+  return `<section class="container part-page"><nav class="breadcrumbs" aria-label="${T("You are here", "مكانك")}">${a("parts", T("Parts", "القطع"))}${I("chevron")}${a("parts?category=" + p.category, category(p.category))}</nav><div class="part-layout"><figure class="part-image"><button type="button" class="zoom-photo" data-action="zoom-photo" aria-label="${T("Enlarge photo", "تكبير الصورة")}">${image(p.image, title(p), "", true)}<span class="zoom-hint">${I("search")}</span></button></figure><div class="part-title"><h1>${E(title(p))}</h1><p class="car-line">${carName(p)}${T(", ", "، ")}${years(p)}</p><p class="price">${SAR(p.price)}</p><p class="price-lines">${f.buyer ? `${T("With the RePart fee you pay", "مع رسوم RePart تدفع")} <strong>${SAR(f.total)}</strong>` : T("No fee on the buyer", "بدون رسوم على المشتري")}</p><div class="fit-box ${v ? (fits ? "yes" : "no") : ""}">${I(v ? (fits ? "check" : "info") : "car")}<div><strong>${v ? (fits ? T("Listed for your car", "مدرجة لسيارتك") : T("Not listed for your car", "مو مدرجة لسيارتك")) : T("Does it fit your car?", "تركب على سيارتك؟")}</strong><p>${v ? `${carName(v)} <bdi>${E(v.year)}</bdi>` : T("Compare the car and the part number.", "طابق السيارة ورقم القطعة.")}</p></div>${B(T("Check", "تأكد"), "fitment", "secondary small", `data-id="${p.id}"`)}</div>${contact("wide contact")}<div class="side-actions">${B(I("heart") + (saved ? T("Saved", "محفوظة") : T("Save", "احفظها")), "favorite", "quiet", `data-id="${p.id}" aria-pressed="${saved}"`)}${B(I("compare") + (compared ? T("In comparison", "في المقارنة") : T("Compare", "قارنها")), "compare", "quiet", `data-id="${p.id}" aria-pressed="${compared}"`)}</div>${
     y
       ? `<a href="#yard/${y.id}" class="seller-card"><span class="yard-mark">${I("warehouse")}</span><span><strong>${yardName(y)}</strong><span>${city(y.city)}${T(", ", "، ")}${E(lang === "ar" ? y.areaAr : y.areaEn)}</span></span><span class="seller-score">${star(yardScore(y))}</span>${I("chevron")}</a>`
       : `<div class="seller-card"><span class="yard-mark">${I("box")}</span><span><strong>${sellerName(p)}</strong><span>${city(p.city)}</span></span></div>`
@@ -594,6 +599,8 @@ function bindSteps(id) {
     next = form.querySelector("[data-next]");
   let at = 0;
   const show = (n, focus = true) => {
+    form.classList.toggle("step-ready", focus);
+    form.classList.toggle("step-back", n < at);
     at = n;
     panels.forEach((p, i) => (p.hidden = i !== n));
     marks.forEach((m, i) => {
@@ -739,7 +746,7 @@ function auctionDetail(x) {
   if (!x) return `<section class="container section">${empty(T("Auction not found", "المزاد غير موجود"), "", "auctions")}</section>`;
   const amount = auctionValue(x),
     bids = auctionBids(x.id);
-  return `<section class="container part-page"><nav class="breadcrumbs" aria-label="${T("You are here", "مكانك")}">${a("auctions", T("Auctions", "المزادات"))}${I("chevron")}<span>${city(x.city)}</span></nav><div class="part-layout"><div class="auction-photos"><figure class="part-image auction-photo">${image(x.photos[0], x.name(), "", true)}</figure>${x.photos.length > 1 ? `<div class="photo-picks">${x.photos.map((file, i) => `<button type="button" data-action="auction-photo" data-file="${file}" aria-label="${x.name()} ${T("photo", "صورة")} ${i + 1}" aria-pressed="${i === 0}">${image(file, "")}</button>`).join("")}</div>` : ""}</div><aside class="part-title bid-panel" id="bid"><h1>${x.name()}</h1><div class="bid-status"><div><span>${T("Time left", "الوقت المتبقي")}</span><strong data-countdown="${auctionEnds(x)}"></strong></div><div><span>${T("Current bid", "المزايدة الحالية")}</span><strong class="big">${SAR(amount)}</strong></div></div><form id="bid-form" data-auction="${x.id}">${F("bid-amount", T("Your bid in riyals", "مزايدتك بالريال"), "number", amount + 250, "", true)}<div class="bid-steps">${[250, 500, 1000].map((n) => `<button type="button" class="chip" data-action="bid-step" data-amount="${amount + n}"><bdi dir="ltr">+${N(n)}</bdi></button>`).join("")}</div><div id="bid-summary"></div><label class="check-field"><input type="checkbox" required><span>${T("I read the report and accept the winner fee.", "قرأت التقرير وموافق على رسوم الفائز.")}</span></label><p id="bid-error" class="error-text" role="alert"></p><button class="btn primary big wide" type="submit">${T("Place bid", "زايد")}</button><p class="form-note">${T("Bids rise in steps of 250 SAR. For yard owners or their representatives.", "الزيادة 250 ريال أو مضاعفاتها. لأصحاب التشاليح أو من يمثلهم.")}</p></form></aside><section class="part-facts"><h2>${T("Inspection report", "تقرير الفحص")}</h2><dl class="spec-list">${[
+  return `<section class="container part-page"><nav class="breadcrumbs" aria-label="${T("You are here", "مكانك")}">${a("auctions", T("Auctions", "المزادات"))}${I("chevron")}<span>${city(x.city)}</span></nav><div class="part-layout"><div class="auction-photos"><figure class="part-image auction-photo"><div class="photo-strip" dir="ltr">${x.photos.map((file, i) => `<button type="button" class="zoom-photo" data-action="zoom-photo" data-file="${file}" aria-label="${T("Enlarge photo", "تكبير الصورة")} ${i + 1}">${image(file, `${x.name()} ${T("photo", "صورة")} ${i + 1}`, "", true)}</button>`).join("")}</div></figure>${x.photos.length > 1 ? `<div class="photo-picks">${x.photos.map((file, i) => `<button type="button" data-action="auction-photo" data-file="${file}" aria-label="${x.name()} ${T("photo", "صورة")} ${i + 1}" aria-pressed="${i === 0}">${image(file, "")}</button>`).join("")}</div>` : ""}</div><aside class="part-title bid-panel" id="bid"><h1>${x.name()}</h1><div class="bid-status"><div><span>${T("Time left", "الوقت المتبقي")}</span><strong data-countdown="${auctionEnds(x)}"></strong></div><div><span>${T("Current bid", "المزايدة الحالية")}</span><strong class="big">${SAR(amount)}</strong></div></div><form id="bid-form" data-auction="${x.id}">${F("bid-amount", T("Your bid in riyals", "مزايدتك بالريال"), "number", amount + 250, "", true)}<div class="bid-steps">${[250, 500, 1000].map((n) => `<button type="button" class="chip" data-action="bid-step" data-amount="${amount + n}"><bdi dir="ltr">+${N(n)}</bdi></button>`).join("")}</div><div id="bid-summary"></div><label class="check-field"><input type="checkbox" required><span>${T("I read the report and accept the winner fee.", "قرأت التقرير وموافق على رسوم الفائز.")}</span></label><p id="bid-error" class="error-text" role="alert"></p><button class="btn primary big wide" type="submit">${T("Place bid", "زايد")}</button><p class="form-note">${T("Bids rise in steps of 250 SAR. For yard owners or their representatives.", "الزيادة 250 ريال أو مضاعفاتها. لأصحاب التشاليح أو من يمثلهم.")}</p></form></aside><section class="part-facts"><h2>${T("Inspection report", "تقرير الفحص")}</h2><dl class="spec-list">${[
     [T("Body", "الهيكل"), x.body()],
     [T("Lights", "الإنارة"), x.lights()],
     [T("Useful parts", "القطع المهمة"), x.useful()],
@@ -1235,7 +1242,7 @@ function addPart(request = null) {
             lighting: "headlight",
             engine: "engine-new",
             suspension: "suspension",
-            brakes: "brake-disc",
+            brakes: "caliper",
             cooling: "radiator",
             transmission: "clutch",
             body: "mirror",
@@ -1567,9 +1574,9 @@ document.addEventListener("click", (event) => {
     localStorage.setItem("repart-language", lang);
     const url = new URL(location.href);
     url.searchParams.delete("lang");
-    history.replaceState(null, "", url);
+    history.replaceState(history.state, "", url);
     closeModal();
-    render(false);
+    swapPage(() => render(false), "same");
     return;
   }
   if (action === "menu") {
@@ -1595,6 +1602,7 @@ document.addEventListener("click", (event) => {
     document
       .querySelectorAll(`[data-action="${action}"][data-id="${id}"]`)
       .forEach((button) => button.setAttribute("aria-pressed", String(state[key].includes(id))));
+    if (state[key].includes(id)) pop(el.querySelector("svg"));
     tray();
     if (/^(compare|part\/)/.test(current().path) || (current().path === "account" && accountTab === "favorites"))
       render(false);
@@ -1615,14 +1623,14 @@ document.addEventListener("click", (event) => {
   }
   if (action === "filters") {
     filtersOpen = !filtersOpen;
-    document.querySelector("#filters")?.classList.toggle("open", filtersOpen);
     document.body.classList.toggle("sheet-open", filtersOpen);
+    slideSheet(document.querySelector("#filters"), filtersOpen);
     return;
   }
   if (action === "view") {
     state.view = el.dataset.view;
     save();
-    render(false);
+    swapPage(() => render(false), "same");
     return;
   }
   if (action === "grade-info") return gradeInfo();
@@ -1738,13 +1746,13 @@ document.addEventListener("click", (e) => {
 });
 window.addEventListener("hashchange", () => {
   closeModal();
-  render();
+  openPage();
 });
 if (!state.auctionEnd) {
   state.auctionEnd = Date.now() + 48 * 60 * 60 * 1000;
   save();
 }
-render();
+startPages();
 setInterval(tickCountdown, 1000);
 function requestName(r) {
   return r.type === "car" ? r.name.split(" ").map(carWord).join(" ") : E(r.name);
@@ -1968,19 +1976,9 @@ document.addEventListener("click", (e) => {
     input.value = el.dataset.amount;
     input.dispatchEvent(new Event("input"));
   } else if (action === "auction-photo") {
-    const shown = document.querySelector(".auction-photo img");
-    shown.src = `assets/parts/${el.dataset.file}.webp`;
-    shown.alt = el.getAttribute("aria-label");
-    document.querySelectorAll(".photo-picks button").forEach((b) => b.setAttribute("aria-pressed", b === el));
+    slideTo([...el.parentElement.children].indexOf(el));
   } else if (action === "zoom-photo") {
-    const p = part(el.dataset.id);
-    if (p) {
-      const d = openModal(
-        E(title(p)),
-        `<div class="zoomed-image">${image(p.image, title(p), "", true)}</div>`,
-      );
-      d.classList.add("photo-dialog");
-    }
+    openPhotos(el);
   } else if (action === "vin" || action === "vin-tab") openVin();
   else if (action === "manual-car") manualCar();
   else if (action === "use-garage") applyVehicle();
@@ -1996,23 +1994,8 @@ document.addEventListener("click", (e) => {
   } else if (action === "rate-yard") rateYard(el.dataset.id);
 });
 
-document
-  .querySelector("#modal")
-  .addEventListener("close", () => document.querySelector("#modal").classList.remove("photo-dialog"));
 
 // Offline cache, on the published (https) site only. Add ?sw=1 to try it on localhost.
 if ("serviceWorker" in navigator && (location.protocol === "https:" || new URLSearchParams(location.search).has("sw"))) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }
-
-// The rest of the photos load once the page itself is ready, and stay in memory. Other pages then show
-// theirs instantly instead of loading each picture as it scrolls into view.
-const photoCache = [];
-window.addEventListener("load", () => {
-  for (const name of new Set([...seedParts.map((p) => p.image), ...yards.map((y) => y.image), "engine-new", "yard-lane", "hero-car", ...AUCTIONS.flatMap((x) => x.photos)])) {
-    const img = new Image();
-    img.src = `assets/parts/${name}.webp`;
-    img.decode().catch(() => {});
-    photoCache.push(img);
-  }
-});
