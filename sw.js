@@ -1,8 +1,7 @@
-// Offline cache. Everything the site uses is stored on the first visit, so later visits open
-// instantly and keep working without a connection. Files are refreshed in the background on
-// every visit; change VERSION to drop the whole cache.
+// Offline cache. Everything the site uses is stored on the first visit, so it keeps working
+// without a connection. Change VERSION to drop the whole cache.
 
-const VERSION = "repart-v3";
+const VERSION = "repart-v4";
 const FILES = [
   "./",
   "index.html",
@@ -14,20 +13,15 @@ const FILES = [
   "assets/brand/logo.png",
   "assets/brand/logo-reversed.png",
   "assets/brand/app-icon.png",
-  "assets/fonts/inter-400.woff2",
-  "assets/fonts/inter-500.woff2",
-  "assets/fonts/inter-600.woff2",
-  "assets/fonts/inter-700.woff2",
-  "assets/fonts/inter-800.woff2",
-  "assets/fonts/archivo-600.woff2",
-  "assets/fonts/archivo-700.woff2",
+  "assets/brand/favicon.svg",
+  "assets/brand/favicon-32.png",
   "assets/fonts/almarai-400.woff2",
   "assets/fonts/almarai-700.woff2",
   "assets/fonts/almarai-800.woff2",
 ];
 const PHOTOS = [
-  "alternator", "caliper", "caprice", "caprice-rear", "clutch", "compressor", "connector", "control-arm", "ecu-2", "ecu", "engine-new",
-  "fuel-pump", "headlight", "kia-headlamp", "mirror", "oil-filter", "radiator", "spark-plugs", "starter",
+  "alternator", "caliper", "clutch", "compressor", "connector", "control-arm", "ecu-2", "ecu", "engine-new",
+  "fuel-pump", "headlight", "hilux", "hilux-front", "hilux-rear", "kia-headlamp", "mirror", "oil-filter", "radiator", "spark-plugs", "starter",
   "steering-rack", "suspension", "thermostat", "throttle", "timing-belt", "wheel-2", "wheel",
 ].map((n) => `assets/parts/${n}.webp`);
 
@@ -35,7 +29,7 @@ self.addEventListener("install", (e) => {
   // The page files must be cached; the photos are fetched too but do not block installation.
   e.waitUntil(
     caches.open(VERSION).then(async (cache) => {
-      await cache.addAll(FILES);
+      await cache.addAll(FILES.map((f) => new Request(f, { cache: "reload" })));
       await Promise.allSettled(PHOTOS.map((p) => cache.add(p)));
     }).then(() => self.skipWaiting())
   );
@@ -43,23 +37,35 @@ self.addEventListener("install", (e) => {
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
+    (async () => {
+      const old = (await caches.keys()).filter((k) => k.startsWith("repart-") && k !== VERSION);
+      await Promise.all(old.map((k) => caches.delete(k)));
+      await self.clients.claim();
+      // Someone returning with an older copy open gets the new one at once.
+      if (old.length)
+        for (const c of await self.clients.matchAll({ type: "window" })) c.navigate(c.url).catch(() => {});
+    })()
   );
 });
 
-// Serve the cached copy at once and refresh it in the background.
+// Pages, scripts and styles come from the network first, so an update shows on the first visit; the
+// cached copy is used without a connection. Photos and fonts come from the cache first.
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin || e.request.headers.has("range")) return;
+  const still = /\.(webp|png|svg|woff2)$/.test(url.pathname);
   e.respondWith(
     caches.open(VERSION).then(async (cache) => {
       const hit = await cache.match(e.request, { ignoreSearch: true });
-      const refresh = fetch(e.request)
-        .then((res) => { if (res.ok) cache.put(e.request, res.clone()); return res; })
-        .catch(() => hit);
-      return hit || refresh;
+      if (still && hit) return hit;
+      try {
+        const res = await fetch(e.request, still ? {} : { cache: "no-cache" });
+        if (res.ok) cache.put(e.request, res.clone());
+        return res;
+      } catch (err) {
+        if (hit) return hit;
+        throw err;
+      }
     })
   );
 });
