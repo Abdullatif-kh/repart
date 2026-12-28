@@ -82,7 +82,7 @@ Beyond parts from yards, the prototype covers three more services the research a
 
 A marketplace lives or dies on its photographs, and stock photos of car parts arrive on every background imaginable: gravel, a red tablecloth, an engine bay. Side by side they look like twenty different shops.
 
-Each photo was cut out and placed on one shared warm-grey studio background with a soft contact shadow, so the grid reads as one catalogue and the eye compares the parts, not the backdrops. The photos that show a part in place (an engine, two headlamps and a compressor) are cropped tightly instead, because cutting them out would remove the evidence. The auction car is a real one, photographed in Riyadh from the front and the back, and the report describes what the photos show. Every photo is credited, with its licence and how it was edited, on the [credits page](image-sources.html).
+Each photo was cut out and placed on one shared warm-grey studio background with a soft contact shadow, so the grid reads as one catalogue and the eye compares the parts, not the backdrops. The photos that show a part in place (an engine, two headlamps and a compressor) are cropped tightly instead, because cutting them out would remove the evidence. The auction car starts from a real, freely licensed photo of a crashed Toyota Hilux. An AI tool removed the road and the people and placed the car in a plain studio, and made the matching view of the back. The report describes only what the pictures show. Every photo is credited, with its licence and how it was edited, on the [credits page](image-sources.html).
 
 ![Before and after: the same parts as found and on the studio background](docs/photo-treatment.webp)
 
@@ -99,7 +99,7 @@ The visual identity is the supplied RePart artwork: an orange rounded R, an off-
 | Surface | `#F5F5F4` |
 | Success, warning, error | `#176B4D`, `#8A5700`, `#B42318` |
 
-Orange is for actions, on black text, and the rest is white and neutrals. A status always carries a word as well as a colour. Type is Archivo for English headings, Inter for English text and Almarai for Arabic, all self-hosted.
+Orange is for actions, on black text, and the rest is white and neutrals. A status always carries a word as well as a colour. Type is Almarai in both languages, self-hosted, so switching language keeps the same voice.
 
 ### Clear before clever
 
@@ -113,7 +113,7 @@ Arabic is not a translation bolted on: every page and state exists in both langu
 
 ### Built for the phone in your hand
 
-Most buyers will meet this on a phone, in a yard. All text is at least 14 px, tap targets are checked automatically, there is a bottom navigation bar on small screens, the filters fold away behind a button, and tapping never flashes the browser's blue highlight. After the first visit an offline cache keeps the whole site, photos included, available without a connection.
+Most buyers will meet this on a phone, in a yard. All text is at least 16 px, tap targets are checked automatically, there is a bottom navigation bar on small screens, the filters fold away behind a button, and tapping never flashes the browser's blue highlight. After the first visit an offline cache keeps the whole site, photos included, available without a connection.
 
 ![The site on phone-sized screens, in English and Arabic](docs/screenshots/09-phones.webp)
 
@@ -160,10 +160,10 @@ Open http://localhost:8000. Everything you do (saved parts, comparisons, request
 │   ├── js/catalogue.js       The 36 sample listings and 5 sample yards, in both languages
 │   ├── parts/                Part photographs (1200 × 900, WebP)
 │   ├── brand/                Logo, reversed logo and app icon
-│   └── fonts/                Archivo, Inter and Almarai (WOFF2) with their licences
+│   └── fonts/                Almarai (WOFF2) with its licence
 ├── docs/                     Screenshots, the photo treatment and the photo credits data
 └── tools/
-    ├── layout-check.html     Opens every page at 9 screen sizes in both languages and reports sideways scrolling, text under 14 px, broken pictures and small tap targets
+    ├── layout-check.html     Opens every page at 9 screen sizes in both languages and reports sideways scrolling, text under 16 px, broken pictures and small tap targets
     └── build-credits.py      Rebuilds image-sources.html from docs/photo-credits.json
 ```
 
