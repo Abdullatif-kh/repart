@@ -1,4 +1,12 @@
 {
+  "hero-car": {
+    "file": "hero-car.webp",
+    "page": "https://unsplash.com/photos/a-silver-car-parked-on-the-side-of-a-road-Q-S3rOCJX94",
+    "license": "Unsplash License",
+    "author": "NAM CZ",
+    "license_url": "https://unsplash.com/license",
+    "edit": "The car was cut out of the street behind it, resized, converted to WebP. The number plate was already hidden in the original."
+  },
   "alternator": {
     "file": "alternator.webp",
     "page": "https://pxhere.com/en/photo/1340161",
