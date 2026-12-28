@@ -23,14 +23,6 @@
     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
     "edit": "Background removed, placed on a studio background, resized, converted to WebP."
   },
-  "hilux": {
-    "file": "hilux.webp",
-    "page": "https://commons.wikimedia.org/wiki/File:Toyota_Hilux_crash_4.jpg",
-    "license": "CC0",
-    "author": "",
-    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "edit": "Resized, converted to WebP."
-  },
   "starter": {
     "file": "starter.webp",
     "page": "https://commons.wikimedia.org/wiki/File:Automobile_starter.JPG",
@@ -198,5 +190,21 @@
     "author": "Xantia67",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "edit": "Cropped, resized, converted to WebP."
+  },
+  "caprice": {
+    "file": "caprice.webp",
+    "page": "https://www.flickr.com/photos/198128242@N04/54317768375",
+    "license": "Public domain",
+    "author": "Bahraini Carguy",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "edit": "Taken in Riyadh. Colours balanced, number plates in the background blurred, resized, converted to WebP."
+  },
+  "caprice-rear": {
+    "file": "caprice-rear.webp",
+    "page": "https://www.flickr.com/photos/198128242@N04/54317768355",
+    "license": "Public domain",
+    "author": "Bahraini Carguy",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "edit": "Taken in Riyadh. Colours balanced, number plates in the background blurred, resized, converted to WebP."
   }
 }

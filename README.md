@@ -82,7 +82,7 @@ Beyond parts from yards, the prototype covers three more services the research a
 
 A marketplace lives or dies on its photographs, and stock photos of car parts arrive on every background imaginable: gravel, a red tablecloth, an engine bay. Side by side they look like twenty different shops.
 
-Each photo was cut out and placed on one shared warm-grey studio background with a soft contact shadow, so the grid reads as one catalogue and the eye compares the parts, not the backdrops. The five photos that show a part in place (an engine, two headlamps, a compressor and the auction car) are cropped tightly instead, because cutting them out would remove the evidence. Every photo is credited, with its licence and how it was edited, on the [credits page](image-sources.html).
+Each photo was cut out and placed on one shared warm-grey studio background with a soft contact shadow, so the grid reads as one catalogue and the eye compares the parts, not the backdrops. The photos that show a part in place (an engine, two headlamps and a compressor) are cropped tightly instead, because cutting them out would remove the evidence. The auction car is a real one, photographed in Riyadh from the front and the back, and the report describes what the photos show. Every photo is credited, with its licence and how it was edited, on the [credits page](image-sources.html).
 
 ![Before and after: the same parts as found and on the studio background](docs/photo-treatment.webp)
 

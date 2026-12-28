@@ -1110,8 +1110,38 @@ tr:last-child td {
   overflow: hidden;
 }
 .auction-feature img {
-  height: 320px;
+  height: auto;
+  aspect-ratio: 16 / 10;
   width: 100%;
+  object-fit: cover;
+}
+.part-image.auction-photo img {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.photo-picks {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+.photo-picks button {
+  width: 112px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+}
+.photo-picks button[aria-pressed="true"] {
+  border-color: var(--ink, #111);
+}
+.photo-picks img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 .auction-feature .content {
@@ -1984,9 +2014,6 @@ dialog .actions {
   .plan .price {
     font-size: 36px;
     margin: 20px 0;
-  }
-  .auction-feature img {
-    height: 240px;
   }
   .auction-data {
     gap: 24px;

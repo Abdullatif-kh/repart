@@ -2,7 +2,7 @@
 // instantly and keep working without a connection. Files are refreshed in the background on
 // every visit; change VERSION to drop the whole cache.
 
-const VERSION = "repart-v2";
+const VERSION = "repart-v3";
 const FILES = [
   "./",
   "index.html",
@@ -26,8 +26,8 @@ const FILES = [
   "assets/fonts/almarai-800.woff2",
 ];
 const PHOTOS = [
-  "alternator", "caliper", "clutch", "compressor", "connector", "control-arm", "ecu-2", "ecu", "engine-new",
-  "fuel-pump", "headlight", "hilux", "kia-headlamp", "mirror", "oil-filter", "radiator", "spark-plugs", "starter",
+  "alternator", "caliper", "caprice", "caprice-rear", "clutch", "compressor", "connector", "control-arm", "ecu-2", "ecu", "engine-new",
+  "fuel-pump", "headlight", "kia-headlamp", "mirror", "oil-filter", "radiator", "spark-plugs", "starter",
   "steering-rack", "suspension", "thermostat", "throttle", "timing-belt", "wheel-2", "wheel",
 ].map((n) => `assets/parts/${n}.webp`);
 

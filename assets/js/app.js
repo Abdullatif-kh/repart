@@ -162,7 +162,7 @@ const yards = window.REPART_YARDS;
 // Every photo is requested and decoded once, at start-up, and kept in memory. Cards and part pages then
 // show them instantly instead of loading each picture as it scrolls into view.
 const photoCache = [
-  ...new Set([...seedParts.map((p) => p.image), ...yards.map((y) => y.image), "engine-new", "hilux"]),
+  ...new Set([...seedParts.map((p) => p.image), ...yards.map((y) => y.image), "engine-new", "caprice", "caprice-rear"]),
 ].map((name) => {
   const img = new Image();
   img.src = `assets/parts/${name}.webp`;
@@ -484,21 +484,28 @@ function warehouse() {
   return `<section class="container section-sm">${pageHead(T("Store. List. Sell.", "خزنها، واعرضها للبيع."), T("10% after the sale.", "10% بعد البيع."), a("sell", T("Request storage", "اطلب التخزين"), "btn primary"))}<div class="warehouse-service"><div class="warehouse-photo">${image("engine-new", T("Car engine", "مكينة سيارة"))}</div><div><h2>${T("Space for your spare part", "مساحة لقطعتك")}</h2><div class="steps">${[T("Receive", "استلام"), T("Clean", "تنظيف"), T("Photograph", "تصوير"), T("List", "عرض")].map((v, i) => `<div class="step"><b>0${i + 1}</b><h3>${v}</h3></div>`).join("")}</div><p class="muted spaced-sm">${T("Condition is recorded. Cleaning does not hide wear.", "الحالة توثق، والتنظيف لا يخفي العيوب.")}</p>${a("sell", T("See selling options", "خيارات البيع"), "link")}</div></div><div class="section-head spaced"><h2>${T("Stored parts", "قطع مخزنة")}</h2></div><div class="products">${items.map(productCard).join("")}</div></section>`;
 }
 function auctionValue() {
-  return Math.max(12000, ...state.bids.map((b) => b.amount));
+  return Math.max(3500, ...state.bids.map((b) => b.amount));
 }
 function auctions(q) {
-  const has = !q.get("city") || q.get("city") === "Jeddah";
-  return `<section class="container section-sm">${pageHead(T("Damaged-car auctions", "مزادات السيارات المتضررة"), T("A car record helps yards compare useful parts before bidding.", "سجل السيارة يساعد التشاليح تقارن القطع المفيدة قبل المزايدة."), a("sell?mode=car", T("Offer a car", "اعرض سيارة"), "btn primary"))}${sample()}<div class="results-toolbar"><span>${has ? "1" : "0"} ${T("auction", "مزاد")}</span>${S("auction-city", T("Location", "الموقع"), [["", T("All cities", "كل المدن")], ...cities()], q.get("city"))}</div>${has ? `<div class="auction-grid"><article class="auction-feature">${a("auction/a1", image("hilux", T("Illustrative accident-damaged Toyota Hilux photograph", "صورة توضيحية لهايلكس متضررة من حادث")))}<div class="content"><span class="badge neutral">${T("Auction", "مزاد")}</span><h2 class="spaced-sm">${a("auction/a1", T("Toyota Hilux, damaged front", "تويوتا هايلكس، ضرر أمامي"))}</h2><p class="muted small spaced-sm">${city("Jeddah")} / <bdi>RP-A001</bdi></p><div class="auction-data"><div><span>${T("Current bid", "المزايدة الحالية")}</span><strong>${SAR(auctionValue())}</strong></div><div><span>${T("Time left", "الوقت المتبقي")}</span><strong data-countdown></strong></div></div>${a("auction/a1", T("View report and bid", "شوف التقرير وزايد"), "btn dark")}</div></article><aside class="bid-panel"><h2>${T("A report before the bid", "التقرير قبل المزايدة")}</h2><ul class="check-list"><li>${I("clipboard")}${T("Engine and gearbox status", "حالة المكينة والقير")}</li><li>${I("car")}${T("Damage and valuable components", "التلف والقطع المهمة")}</li><li>${I("info")}${T("Clear notes on untested items", "توضيح الأشياء غير المختبرة")}</li></ul><div class="note">${T("Winning buyer fee: 5%, minimum SAR 500 and maximum SAR 2,500, after the completed sale.", "رسوم المشتري الفائز 5% بحد أدنى 500 وأقصى 2,500 ريال بعد إتمام البيع.")}</div></aside></div>` : empty(T("No demo auctions in this city", "ما فيه مزادات تجريبية بهذه المدينة"), T("Choose Jeddah to explore the sample.", "اختار جدة لتجربة المزاد."), "auctions")}</section>`;
+  const has = !q.get("city") || q.get("city") === "Riyadh";
+  return `<section class="container section-sm">${pageHead(T("Damaged-car auctions", "مزادات السيارات المتضررة"), T("A car record helps yards compare useful parts before bidding.", "سجل السيارة يساعد التشاليح تقارن القطع المفيدة قبل المزايدة."), a("sell?mode=car", T("Offer a car", "اعرض سيارة"), "btn primary"))}${sample()}<div class="results-toolbar"><span>${has ? "1" : "0"} ${T("auction", "مزاد")}</span>${S("auction-city", T("Location", "الموقع"), [["", T("All cities", "كل المدن")], ...cities()], q.get("city"))}</div>${has ? `<div class="auction-grid"><article class="auction-feature">${a("auction/a1", image("caprice", T("A dusty white Chevrolet Caprice on flat tyres in Riyadh", "كابرس بيضاء مغبرة وكفراتها فاضية في الرياض")))}<div class="content"><span class="badge neutral">${T("Auction", "مزاد")}</span><h2 class="spaced-sm">${a("auction/a1", T("Chevrolet Caprice 1995, for parts", "كابرس 1995، للتشليح"))}</h2><p class="muted small spaced-sm">${city("Riyadh")} / <bdi>RP-A001</bdi></p><div class="auction-data"><div><span>${T("Current bid", "المزايدة الحالية")}</span><strong>${SAR(auctionValue())}</strong></div><div><span>${T("Time left", "الوقت المتبقي")}</span><strong data-countdown></strong></div></div>${a("auction/a1", T("View report and bid", "شوف التقرير وزايد"), "btn dark")}</div></article><aside class="bid-panel"><h2>${T("A report before the bid", "التقرير قبل المزايدة")}</h2><ul class="check-list"><li>${I("clipboard")}${T("Engine and gearbox status", "حالة المكينة والقير")}</li><li>${I("car")}${T("Damage and valuable components", "التلف والقطع المهمة")}</li><li>${I("info")}${T("Clear notes on untested items", "توضيح الأشياء غير المختبرة")}</li></ul><div class="note">${T("Winning buyer fee: 5%, minimum SAR 500 and maximum SAR 2,500, after the completed sale.", "رسوم المشتري الفائز 5% بحد أدنى 500 وأقصى 2,500 ريال بعد إتمام البيع.")}</div></aside></div>` : empty(T("No demo auctions in this city", "ما فيه مزادات تجريبية بهذه المدينة"), T("Choose Riyadh to explore the sample.", "اختار الرياض لتجربة المزاد."), "auctions")}</section>`;
 }
+const auctionPhotos = () => [
+  ["caprice", T("Front of the Caprice", "الكابرس من الأمام")],
+  ["caprice-rear", T("Back of the Caprice, rear glass broken", "الكابرس من الخلف، والقزاز الخلفي مكسور")],
+];
 function auctionDetail() {
   const amount = auctionValue();
-  return `<section class="container section-sm">${a("auctions", T("Back to auctions", "العودة للمزادات"), "back-link")}${pageHead(T("Toyota Hilux, damaged front", "تويوتا هايلكس، ضرر أمامي"), T("RP-A001 · Jeddah", "RP-A001 · جدة"))}${sample()}<div class="part-layout"><div><figure class="part-image">${image("hilux", T("Actual photograph of a damaged Hilux used illustratively", "صورة حقيقية لهايلكس متضررة للاستخدام التوضيحي"), "", true)}</figure><section class="spaced"><h2>${T("Inspection report", "تقرير الفحص")}</h2><dl class="spec-list">${[
+  return `<section class="container section-sm">${a("auctions", T("Back to auctions", "العودة للمزادات"), "back-link")}${pageHead(T("Chevrolet Caprice 1995, for parts", "كابرس 1995، للتشليح"), T("Riyadh / RP-A001", "الرياض / RP-A001"))}${sample()}<div class="part-layout"><div><figure class="part-image auction-photo">${image("caprice", auctionPhotos()[0][1], "", true)}</figure><div class="photo-picks">${auctionPhotos().map(([file, alt], i) => `<button type="button" data-action="auction-photo" data-file="${file}" aria-label="${E(alt)}" aria-pressed="${i === 0}">${image(file, "")}</button>`).join("")}</div><section class="spaced"><h2>${T("Inspection report", "تقرير الفحص")}</h2><dl class="spec-list">${[
     [T("Engine", "المكينة"), T("Not run or tested", "لم تشغل ولم تختبر")],
     [T("Gearbox", "القير"), T("Not tested", "غير مختبر")],
-    [T("Front body", "الهيكل الأمامي"), T("Visible front impact", "ضرر أمامي ظاهر")],
+    [T("Body", "الهيكل"), T("Straight, paint faded by the sun", "سليم، والبوية بهتانة من الشمس")],
+    [T("Glass", "القزاز"), T("Rear glass broken, windscreen in place", "الخلفي مكسور، والأمامي موجود")],
+    [T("Mirror", "المراية"), T("Driver side hanging", "مراية السواق متدلية")],
+    [T("Tyres", "الكفرات"), T("Flat, wheels in place", "فاضية، والجنوط موجودة")],
     [
       T("Useful parts", "القطع المهمة"),
-      T("Require inspection and part identification", "تحتاج فحصًا وتحديد أرقامها"),
+      T("Headlights, tail lights, grille, bumpers, doors and wheels", "الشمعات والاصطبات والشبك والصدامات والأبواب والجنوط"),
     ],
     [T("Inspection scope", "نطاق الفحص"), T("Visual notes only", "ملاحظات بصرية فقط")],
   ]
@@ -1763,7 +1770,12 @@ document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-action]");
   if (!el) return;
   const action = el.dataset.action;
-  if (action === "zoom-photo") {
+  if (action === "auction-photo") {
+    const shown = document.querySelector(".auction-photo img");
+    shown.src = `assets/parts/${el.dataset.file}.webp`;
+    shown.alt = el.getAttribute("aria-label");
+    document.querySelectorAll(".photo-picks button").forEach((b) => b.setAttribute("aria-pressed", b === el));
+  } else if (action === "zoom-photo") {
     const p = part(el.dataset.id);
     if (p) {
       const d = openModal(
