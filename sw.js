@@ -1,7 +1,7 @@
 // Offline cache. Everything the site uses is stored on the first visit, so it keeps working
 // without a connection. Change VERSION to drop the whole cache.
 
-const VERSION = "repart-v4";
+const VERSION = "repart-v5";
 const FILES = [
   "./",
   "index.html",
@@ -21,8 +21,8 @@ const FILES = [
 ];
 const PHOTOS = [
   "alternator", "caliper", "clutch", "compressor", "connector", "control-arm", "ecu-2", "ecu", "engine-new",
-  "fuel-pump", "headlight", "hilux", "hilux-front", "hilux-rear", "kia-headlamp", "mirror", "oil-filter", "radiator", "spark-plugs", "starter",
-  "steering-rack", "suspension", "thermostat", "throttle", "timing-belt", "wheel-2", "wheel",
+  "fuel-pump", "headlight", "camry", "camry-front", "elantra", "hilux", "hilux-front", "hilux-rear", "kia-headlamp", "mirror", "oil-filter", "radiator", "spark-plugs", "starter",
+  "steering-rack", "suspension", "thermostat", "throttle", "timing-belt", "wheel-2", "wheel", "yard-lane",
 ].map((n) => `assets/parts/${n}.webp`);
 
 self.addEventListener("install", (e) => {

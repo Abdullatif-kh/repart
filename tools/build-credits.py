@@ -11,12 +11,17 @@ cards = []
 for name in sorted(rows):
     r = rows[name]
     author = html.escape(r["author"]) if r["author"] else "Author listed on the source page"
+    source = (
+        f'<p><a href="{html.escape(r["license_url"])}">{html.escape(r["license"])}</a></p>'
+        f'<p><a href="{html.escape(r["page"])}">Original photo</a></p>'
+        if r["page"]
+        else ""
+    )
     cards.append(
         f'<article><img src="assets/parts/{name}.webp" alt="" width="160" height="120" loading="lazy">'
         f'<div><h2>{name.replace("-", " ").title()}</h2>'
         f'<p>{author}</p>'
-        f'<p><a href="{html.escape(r["license_url"])}">{html.escape(r["license"])}</a> · '
-        f'<a href="{html.escape(r["page"])}">Original photo</a></p>'
+        f'{source}'
         f'<p class="edit">{html.escape(r["edit"])}</p></div></article>'
     )
 
@@ -50,7 +55,7 @@ page = f"""<!doctype html>
 <main>
   <a class="back" href="./">← Back to RePart</a>
   <h1>Photo credits</h1>
-  <p class="intro">Every part photo on this site comes from Wikimedia Commons or another source that allows reuse, under the licence shown. The photos show the type of part only: they do not identify a listed item or confirm that it fits a vehicle. For most photos the background was removed and the part placed on a plain studio background; the edits are listed under each photo. Photos under a ShareAlike licence stay under that licence. No photographer endorses RePart.</p>
+  <p class="intro">The part photos on this site come from Wikimedia Commons or another source that allows reuse, under the licence shown. The yard and auction pictures were edited or made with an AI tool, as noted under each one. The photos show the type of part only: they do not identify a listed item or confirm that it fits a vehicle. For most photos the background was removed and the part placed on a plain studio background; the edits are listed under each photo. Photos under a ShareAlike licence stay under that licence. No photographer endorses RePart.</p>
   <section class="grid">
     {chr(10).join(cards)}
   </section>

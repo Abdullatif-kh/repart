@@ -197,7 +197,7 @@
     "license": "CC0",
     "author": "",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "edit": "Edited with an AI tool: the road, the truck and the people were removed and the car was placed in a studio. Number plate blanked."
+    "edit": "Edited with an AI tool from the photo of the crash: the car and its damage are kept, and it was placed in a dismantling yard. Number plate removed."
   },
   "hilux-front": {
     "file": "hilux-front.webp",
@@ -205,7 +205,7 @@
     "license": "CC0",
     "author": "",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "edit": "A closer crop of the edited photo above."
+    "edit": "A closer view, made with an AI tool from the same photo."
   },
   "hilux-rear": {
     "file": "hilux-rear.webp",
@@ -213,6 +213,38 @@
     "license": "CC0",
     "author": "",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "edit": "Made with an AI tool from the same photo, to show the back of the car."
+    "edit": "The back of the car, made with an AI tool from the same photo."
+  },
+  "camry": {
+    "file": "camry.webp",
+    "author": "Made for RePart with an AI image tool",
+    "license": "",
+    "license_url": "",
+    "page": "",
+    "edit": "A damaged sedan in a dismantling yard. This is an illustration, not a photo of a real place or a real car for sale."
+  },
+  "camry-front": {
+    "file": "camry-front.webp",
+    "author": "Made for RePart with an AI image tool",
+    "license": "",
+    "license_url": "",
+    "page": "",
+    "edit": "The front of the same sedan. This is an illustration, not a photo of a real place or a real car for sale."
+  },
+  "elantra": {
+    "file": "elantra.webp",
+    "author": "Made for RePart with an AI image tool",
+    "license": "",
+    "license_url": "",
+    "page": "",
+    "edit": "A sedan with side damage in a dismantling yard. This is an illustration, not a photo of a real place or a real car for sale."
+  },
+  "yard-lane": {
+    "file": "yard-lane.webp",
+    "author": "Made for RePart with an AI image tool",
+    "license": "",
+    "license_url": "",
+    "page": "",
+    "edit": "A dismantling yard. This is an illustration, not a photo of a real place or a real car for sale."
   }
 }
