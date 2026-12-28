@@ -84,13 +84,13 @@ The layout comes from opening eleven sites that sell cars or parts and noting wh
 
 | Seen on | Used here |
 |---|---|
-| Haraj | Listings as rows on a phone, and a raised add button in the middle of the bottom bar |
+| Haraj | Listings as rows on a phone, and an add button in the middle of the bottom bar |
 | Speero, Autodoc, BE FORWARD | Make, model and year chosen in order, with the later steps closed until the earlier one is set, and a car that stays with you on every parts page |
 | Syarah, Motory, OpenSooq | A calm first screen with one search card, then a few large choices |
 | eBay, RRR | Whether the part is listed for your car, a condition word that explains itself, the full price with the fee, making an offer |
 | Copart, Cars & Bids | Time left on the photo, and the bid and the clock together at the top of the auction |
 
-On a phone, the price and the main button stay at the bottom of the part and auction pages. Prices use the official Saudi riyal sign, to the left of the number in both languages.
+On a phone, the price and the main button stay just above the bottom bar on the part and auction pages. Prices use the official Saudi riyal sign, to the left of the number in both languages.
 
 ### Photographs that can be compared
 
@@ -127,7 +127,19 @@ Arabic is not a translation bolted on: every page and state exists in both langu
 
 ### Built for the phone in your hand
 
-Most buyers will meet this on a phone, in a yard. All text is at least 16 px, tap targets are checked automatically, there is a bottom navigation bar on small screens, the filters open as a full page with the number of results on the button, and tapping never flashes the browser's blue highlight. After the first visit an offline cache keeps the whole site, photos included, available without a connection.
+Most buyers will meet this on a phone, in a yard. All text is at least 16 px, tap targets are checked automatically, the bottom bar stays in one place on every page, photos keep their whole shape, the filters open as a full page with the number of results on the button, and tapping never flashes the browser's blue highlight. Car photos slide under the finger, and any photo opens full screen to pinch and swipe. After the first visit an offline cache keeps the whole site, photos included, available without a connection.
+
+### Quick to open, smooth to move
+
+| | |
+|---|---|
+| **Loading screen** | The RePart mark is drawn as the first photos arrive, so nobody watches an empty page. It leaves after five seconds at most, even on a weak connection |
+| **Small copies** | Cards load a 640 px copy of each photo. The large one starts loading when a card is touched |
+| **Page changes** | The photo on a card grows into the photo of its page and returns on the way back, to the same place in the list. The bars at the top and bottom hold still |
+| **Weak connections** | A photo that did not arrive is asked for again by itself |
+| **Less motion** | People who ask their device for less motion get simple fades |
+
+The movement uses what browsers already have (View Transitions and scroll snapping). The one library is [PhotoSwipe](https://photoswipe.com), for full screen photos, and it is fetched after the first screen is ready.
 
 ![The site on phone-sized screens, in English and Arabic](docs/screenshots/09-phones.webp)
 
@@ -141,9 +153,46 @@ Most buyers will meet this on a phone, in a yard. All text is at least 16 px, ta
 | **Sell.** One step at a time. | **Auctions.** A report before the bid. |
 | ![Yard packages](docs/screenshots/06-plans.webp) | ![A yard page](docs/screenshots/08-yard.webp) |
 | **Packages.** Three sizes for yards. | **Yard.** Stock, makes and illustrative ratings. |
-
 | ![Yard owner workspace](docs/screenshots/10-yard-owner.webp) | ![The home page in Arabic, right to left](docs/screenshots/07-home-ar.webp) |
 | **Yard owner.** Buyer requests to confirm, decline or complete. | **Arabic.** The same pages, mirrored right to left. |
+
+## How it works, in diagrams
+
+Drawn from the code as it works today. The [diagrams page](docs/diagrams/README.md) has all of them, with the sequences for reading a VIN, bidding and the first visit.
+
+**Who uses it, and for what**
+
+| Buyers and sellers | The trade |
+|---|---|
+| ![Use cases of buyers and private sellers](docs/diagrams/use-cases-people.webp) | ![Use cases of yard owners and RePart staff](docs/diagrams/use-cases-trade.webp) |
+
+**Buying a part, from the search to the collection**
+
+![Sequence diagram: buying a part](docs/diagrams/sequence-buy.webp)
+
+**The states of a buyer's request**
+
+![State diagram: a buyer's request](docs/diagrams/state-order.webp)
+
+**The pages**
+
+![Site map](docs/diagrams/site-map.webp)
+
+**The data**
+
+![Class diagram](docs/diagrams/classes.webp)
+
+**The parts of the site**
+
+![Architecture](docs/diagrams/architecture.webp)
+
+## Business model
+
+Searching is free. A fee exists only after a completed sale, and every sale uses one route.
+
+![Who pays RePart, and how much](docs/diagrams/business-model.webp)
+
+The [business model page](docs/business-model.md) has every fee with worked examples, how the interface carries the model, and what is still unproven.
 
 ## Run it
 
@@ -171,17 +220,27 @@ Open http://localhost:8000. Everything you do (saved parts, comparisons, request
 ├── assets/
 │   ├── css/                  styles.css, fonts.css
 │   ├── js/app.js             Pages, filters, forms, fee calculators, VIN lookup
+│   ├── js/motion.js          Loading screen, page changes, photos and touch
 │   ├── js/catalogue.js       The 36 sample listings and 5 sample yards, in both languages
-│   ├── parts/                Part photographs (1200 × 900, WebP)
+│   ├── parts/                Part photographs (1200 × 900 and a 640 × 480 copy, WebP)
+│   ├── vendor/photoswipe/    PhotoSwipe 5.4.4 with its licence
 │   ├── brand/                Logo, reversed logo and app icon
 │   └── fonts/                Almarai (WOFF2) with its licence
-├── docs/                     Screenshots, the photo treatment and the photo credits data
+├── docs/
+│   ├── diagrams/             Every diagram, as a picture and as text
+│   ├── business-model.md     Fees, examples and open questions
+│   └── screenshots/          The pictures on this page
 └── tools/
-    ├── layout-check.html     Opens every page at 9 screen sizes in both languages and reports sideways scrolling, text under 16 px, broken pictures and small tap targets
+    ├── layout-check.html     Opens every page at 11 screen sizes in both languages and reports sideways scrolling, text under 16 px, broken pictures and small tap targets
+    ├── version.py            Checks the version, photos and links, and makes the next version
     └── build-credits.py      Rebuilds image-sources.html from docs/photo-credits.json
 ```
 
-To add a part, add an entry to `assets/js/catalogue.js` and a 1200 × 900 photo to `assets/parts/`, then add its credit to `docs/photo-credits.json` and run `python tools/build-credits.py`.
+To add a part, add an entry to `assets/js/catalogue.js` with a 1200 × 900 photo and a 640 × 480 copy (`-small`) in `assets/parts/`. Put the photo's name in the list in `sw.js`, then add its credit to `docs/photo-credits.json` and run `python tools/build-credits.py`.
+
+## Contributing
+
+Ideas and corrections are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how to start and what every change keeps, [VERSIONING.md](VERSIONING.md) says which number a change needs, and [CHANGELOG.md](CHANGELOG.md) lists what changed.
 
 ## Limits
 
@@ -193,6 +252,6 @@ To add a part, add an entry to `assets/js/catalogue.js` and a 1200 × 900 photo 
 
 ## Credits and licence
 
-Part photographs come from Wikimedia Commons and other sources that allow reuse; each keeps its own licence, listed with its author and edits on the [credits page](image-sources.html). Fonts are under the SIL Open Font License.
+Part photographs come from Wikimedia Commons and other sources that allow reuse; each keeps its own licence, listed with its author and edits on the [credits page](image-sources.html). Fonts are under the SIL Open Font License, and PhotoSwipe is under the MIT licence.
 
 The code is released under the [MIT licence](LICENSE). Designed and built by Abdullatif Al-Khanbashi.
