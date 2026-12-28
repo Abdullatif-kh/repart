@@ -191,20 +191,28 @@
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "edit": "Cropped, resized, converted to WebP."
   },
-  "caprice": {
-    "file": "caprice.webp",
-    "page": "https://www.flickr.com/photos/198128242@N04/54317768375",
-    "license": "Public domain",
-    "author": "Bahraini Carguy",
-    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "edit": "Taken in Riyadh. Colours balanced, number plates in the background blurred, resized, converted to WebP."
+  "hilux": {
+    "file": "hilux.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Toyota_Hilux_crash_4.jpg",
+    "license": "CC0",
+    "author": "",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "edit": "Edited with an AI tool: the road, the truck and the people were removed and the car was placed in a studio. Number plate blanked."
   },
-  "caprice-rear": {
-    "file": "caprice-rear.webp",
-    "page": "https://www.flickr.com/photos/198128242@N04/54317768355",
-    "license": "Public domain",
-    "author": "Bahraini Carguy",
-    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "edit": "Taken in Riyadh. Colours balanced, number plates in the background blurred, resized, converted to WebP."
+  "hilux-front": {
+    "file": "hilux-front.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Toyota_Hilux_crash_4.jpg",
+    "license": "CC0",
+    "author": "",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "edit": "A closer crop of the edited photo above."
+  },
+  "hilux-rear": {
+    "file": "hilux-rear.webp",
+    "page": "https://commons.wikimedia.org/wiki/File:Toyota_Hilux_crash_4.jpg",
+    "license": "CC0",
+    "author": "",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "edit": "Made with an AI tool from the same photo, to show the back of the car."
   }
 }

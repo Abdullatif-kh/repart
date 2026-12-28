@@ -26,21 +26,21 @@ page = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RePart photo credits</title>
-<link rel="icon" href="assets/brand/app-icon.png" type="image/png">
+<link rel="icon" href="assets/brand/favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <style>
   :root {{ --orange-text: #c43d0a; --ink: #111; --body: #444; --border: #d9d9d9; }}
   * {{ box-sizing: border-box; }}
-  body {{ margin: 0; font: 400 16px/1.6 Inter, Arial, sans-serif; color: var(--ink); -webkit-tap-highlight-color: transparent; }}
+  body {{ margin: 0; font: 400 16px/1.6 Almarai, Tahoma, sans-serif; color: var(--ink); -webkit-tap-highlight-color: transparent; }}
   main {{ max-width: 1000px; margin: 0 auto; padding: 32px 20px 64px; }}
   .back {{ color: var(--orange-text); font-weight: 600; text-decoration: none; }}
-  h1 {{ font: 700 36px/1.2 Archivo, Inter, sans-serif; margin: 20px 0 12px; }}
+  h1 {{ font: 700 36px/1.2 Almarai, Tahoma, sans-serif; margin: 20px 0 12px; }}
   .intro {{ max-width: 720px; color: var(--body); }}
   .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; margin-top: 28px; }}
   article {{ display: flex; gap: 16px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; }}
   article img {{ width: 160px; height: 120px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: #f4f3f0; -webkit-user-drag: none; }}
   h2 {{ margin: 0 0 4px; font-size: 18px; }}
-  p {{ margin: 2px 0; font-size: 15px; }}
+  p {{ margin: 2px 0; font-size: 16px; }}
   .edit {{ color: var(--body); }}
   a {{ color: var(--orange-text); }}
   @media (max-width: 520px) {{ .grid {{ grid-template-columns: 1fr; }} article {{ flex-direction: column; }} article img {{ width: 100%; height: auto; aspect-ratio: 4 / 3; }} }}
