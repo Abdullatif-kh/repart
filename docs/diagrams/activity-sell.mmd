@@ -1,0 +1,9 @@
+%% The three ways to sell a part: who does what, and what each one costs.
+flowchart LR
+  start([Describe the part<br>and its condition]):::seller --> how{How do you<br>want to sell?}
+  how -->|Keep it with me| k1[Staff review<br>the request]:::staff --> k2[Buyer asks,<br>seller hands over]:::buyer --> k3([Seller is paid<br>less 5%]):::seller
+  how -->|Store it with RePart| s1[Staff clean,<br>photograph and list it]:::staff --> s2[Buyer collects<br>from the store]:::buyer --> s3([Seller is paid<br>less 10%]):::seller
+  how -->|Sell it now| d1[Staff inspect it<br>and offer a price]:::staff --> d2{Seller<br>agrees?} -->|Yes| d3([Seller is paid<br>the agreed price]):::seller
+  classDef seller fill:#ffffff,stroke:#15181c,color:#15181c
+  classDef staff fill:#ffeee7,stroke:#ff5a1f,color:#15181c
+  classDef buyer fill:#15181c,stroke:#15181c,color:#ffffff

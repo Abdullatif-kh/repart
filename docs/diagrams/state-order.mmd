@@ -1,0 +1,15 @@
+%% Order.status and Request.status, as the code changes them.
+stateDiagram-v2
+  direction LR
+  requested: Requested
+  confirmed: Stock confirmed
+  ready: Ready for collection
+  completed: Completed
+  cancelled: Cancelled
+  [*] --> requested: buyer asks
+  requested --> confirmed: yard confirms
+  confirmed --> ready: yard prepares
+  ready --> completed: part handed over
+  requested --> cancelled: buyer cancels or part is gone
+  completed --> [*]
+  cancelled --> [*]

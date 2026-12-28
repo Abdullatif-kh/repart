@@ -1,0 +1,35 @@
+%% From search to collection. In the prototype both sides are used on the same device.
+sequenceDiagram
+  autonumber
+  actor B as Buyer
+  participant S as RePart site
+  participant D as Saved data
+  actor Y as Yard owner
+  B->>S: Choose make, model and year
+  S-->>B: Number of matching parts, before searching
+  B->>S: Open a part
+  S-->>B: Photo, grade, price and total with the fee
+  B->>S: Contact the seller, at the price or with an offer
+  S->>D: Is there an open request for this part?
+  alt Already asked
+    S-->>B: You already have an open request
+  else First request
+    S->>D: Save the order as requested
+    S-->>B: Request saved, follow it in your account
+  end
+  Y->>S: Open buyer requests
+  S->>D: Read orders for this yard
+  S-->>Y: Part, buyer, city and price
+  alt Still on the shelf
+    Y->>S: Confirm stock, then mark ready
+    S->>D: confirmed, then ready
+    S-->>B: Ready for collection
+    B->>Y: Inspect, pay and collect
+    Y->>S: Complete the sale
+    S->>D: completed, and hide the part
+    Note over B,Y: The 3% fee is due only now
+  else Already sold
+    Y->>S: Mark as unavailable
+    S->>D: cancelled, and hide the part
+    S-->>B: Cancelled before any trip
+  end

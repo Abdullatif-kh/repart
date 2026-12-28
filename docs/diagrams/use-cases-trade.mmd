@@ -1,0 +1,24 @@
+%% What yard owners and RePart's own staff can do.
+usecase
+direction LR
+actor Yard("Yard owner")
+actor Staff("RePart staff")
+systemBoundary RePart["RePart"]
+  Packages("Request a yard package")
+  Answer("Answer buyer requests")
+  Hand("Mark ready and complete the sale")
+  Stock("Update price and stock")
+  Visit("Record yard visits")
+  Review("Review sell requests")
+  List("Publish a part")
+  Store("Prepare stored parts")
+end
+Yard --> Packages
+Yard --> Answer
+Yard --> Hand
+Yard --> Stock
+Staff --> Stock
+Staff --> Visit
+Staff --> Review
+Staff --> List
+Staff --> Store

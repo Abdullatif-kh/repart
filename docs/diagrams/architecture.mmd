@@ -1,0 +1,30 @@
+%% The parts of the site. There is no server of its own and no build step.
+flowchart LR
+  visitor([Visitor's phone or computer]):::main
+  subgraph pages [GitHub Pages]
+    html[index.html<br>loading screen]
+    css[styles.css<br>layout and movement]
+    cat[catalogue.js<br>36 parts and 5 yards]
+    motion[motion.js<br>page changes and photos]
+    app[app.js<br>pages, forms and fees]
+    swipe[PhotoSwipe<br>full screen photos]
+    photos[Photos<br>small and large copies]
+  end
+  subgraph device [On the visitor's device]
+    store[(Local storage<br>requests, bids, saved parts)]
+    cache[(Offline cache<br>sw.js)]
+  end
+  nhtsa[[NHTSA public service<br>reads a VIN]]:::out
+  visitor --> html
+  html --> css
+  html --> motion
+  html --> app
+  cat --> app
+  app <--> motion
+  motion --> photos
+  motion --> swipe
+  app <--> store
+  app -. only when a VIN is typed .-> nhtsa
+  cache -. keeps copies of .- pages
+  classDef main fill:#ff5a1f,stroke:#ff5a1f,color:#15181c
+  classDef out fill:#15181c,stroke:#15181c,color:#ffffff

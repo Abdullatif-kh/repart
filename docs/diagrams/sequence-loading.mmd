@@ -1,0 +1,22 @@
+%% What happens on the first visit, and why the second one is quick.
+sequenceDiagram
+  autonumber
+  actor V as Visitor
+  participant P as Page
+  participant W as Offline cache
+  participant H as GitHub Pages
+  V->>P: Open the site
+  P-->>V: Loading screen, the mark starts to draw
+  P->>H: Styles, scripts and letters
+  P->>H: Small photos of the first screen only
+  H-->>P: Each file moves the mark forward
+  P-->>V: The page, after 5 seconds at most
+  par In the background
+    P->>H: Small photos of the other pages
+  and
+    P->>W: Start the offline cache
+    W->>H: Store pages and photos
+  end
+  V->>P: Come back later
+  P->>W: Photos and letters
+  W-->>P: From the device, also without a connection

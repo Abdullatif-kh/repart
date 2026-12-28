@@ -1,0 +1,13 @@
+%% Who pays RePart, and when. Every sale uses one route, so fees never add up.
+flowchart LR
+  buyer([Buyer]) -->|"3% of the price<br>5 to 75 SAR"| r
+  winner([Auction winner]) -->|"5% of the bid<br>500 to 2,500 SAR"| r
+  keeps([Seller who keeps the part]) -->|"5% after the sale"| r
+  stores([Seller who stores it here]) -->|"10% after the sale"| r
+  yard([Yard]) -->|"399, 699 or 1,199 SAR<br>a month"| r
+  r{{RePart}}:::main
+  r --> visit[Visits yards and lists their stock]
+  r --> store[Cleans, photographs and stores parts]
+  r --> report[Inspects damaged cars]
+  r --> own[Buys some parts and resells them]
+  classDef main fill:#ff5a1f,stroke:#ff5a1f,color:#15181c

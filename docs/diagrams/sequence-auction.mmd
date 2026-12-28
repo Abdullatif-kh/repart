@@ -1,0 +1,20 @@
+%% A bid on a damaged car.
+sequenceDiagram
+  autonumber
+  actor B as Buyer
+  participant S as RePart site
+  participant D as Saved data
+  B->>S: Open an auction
+  S->>D: Read the highest bid
+  S-->>B: Report, photos, time left and current bid
+  B->>S: Choose an amount
+  S-->>B: 5% winner fee and the total, before bidding
+  B->>S: Accept the terms and bid
+  alt Time is over
+    S-->>B: The auction has ended
+  else Less than 250 SAR above the current bid
+    S-->>B: Ask for a higher amount in steps of 250
+  else Valid bid
+    S->>D: Save the bid
+    S-->>B: New current bid, and the bid in My bids
+  end

@@ -1,0 +1,23 @@
+%% What buyers and private sellers can do.
+usecase
+direction LR
+actor Buyer("Buyer or workshop")
+actor Seller("Private seller")
+systemBoundary RePart["RePart"]
+  Find("Find a part by car, name or VIN")
+  Fit("Check it against the car")
+  Compare("Save and compare parts")
+  Ask("Ask the seller or offer a price")
+  Bid("Bid on a damaged car")
+  Rate("Rate a yard")
+  Sell("Offer a part for sale")
+  Car("Offer a damaged car")
+end
+Buyer --> Find
+Buyer --> Fit
+Buyer --> Compare
+Buyer --> Ask
+Buyer --> Bid
+Buyer --> Rate
+Seller --> Sell
+Seller --> Car

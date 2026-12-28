@@ -1,0 +1,18 @@
+%% The pages, grouped by what the visitor came to do. Slanted boxes open as a window over the page.
+flowchart LR
+  home([Home]):::main
+  home --> parts[Parts and filters] --> part[Part page] --> ask[/Contact the seller/]
+  part --> fit[/Does it fit your car?/]
+  part --> compare[Compare up to 3 parts]
+  home --> yards[Yards] --> yard[Yard page] --> rate[/Rate the yard/]
+  home --> auctions[Auctions] --> lot[Auction page, report and bid]
+  home --> sell[Sell] --> add[A part, in 3 steps]
+  sell --> car[A damaged car, in 3 steps]
+  sell --> store[Storage]
+  home --> acc[Account] --> mine[Requests, saved parts and listings]
+  acc --> ws[Workshop and details]
+  home --> trade[For the trade] --> plans[Yard packages]
+  trade --> owner[Yard owner desk]
+  trade --> staff[Staff desk]
+  home --> info[Help, terms, about and photo sources]
+  classDef main fill:#ff5a1f,stroke:#ff5a1f,color:#15181c

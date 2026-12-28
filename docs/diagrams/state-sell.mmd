@@ -1,0 +1,16 @@
+%% A request to sell a part or a damaged car.
+stateDiagram-v2
+  direction LR
+  pending: Pending review
+  offer: Offer sent
+  accepted: Accepted
+  reviewed: Review recorded
+  listed: Accepted and listed
+  [*] --> pending: seller sends it
+  pending --> offer: staff offers a price
+  offer --> accepted: seller agrees
+  pending --> listed: staff publishes the part
+  pending --> reviewed: car inspected
+  accepted --> [*]
+  reviewed --> [*]
+  listed --> [*]

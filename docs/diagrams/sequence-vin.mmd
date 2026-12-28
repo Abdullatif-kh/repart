@@ -1,0 +1,22 @@
+%% Reading a VIN. The site always has a way forward without the outside service.
+sequenceDiagram
+  autonumber
+  actor B as Buyer
+  participant S as RePart site
+  participant N as NHTSA public service
+  B->>S: Type a 17 character VIN
+  S->>S: Check length and letters
+  alt Not a valid VIN
+    S-->>B: Explain what is wrong
+  else Valid shape
+    S->>N: Decode this VIN, wait up to 14 seconds
+    alt Car recognised
+      N-->>S: Make, model, year, engine
+      S->>S: Remember the car on this device
+      S-->>B: Show the car and its parts
+    else Error in the VIN, no answer or offline
+      N--xS: Problem or timeout
+      S-->>B: Offer make, model and year instead
+    end
+  end
+  Note over B,S: A VIN identifies the car. It never claims that a part fits.

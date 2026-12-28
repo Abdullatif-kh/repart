@@ -1,0 +1,75 @@
+%% The data the prototype keeps, with the names used in the code.
+classDiagram
+  direction LR
+  class Yard {
+    +id
+    +name
+    +city
+    +rating
+    +specialties
+  }
+  class Part {
+    +id
+    +oem
+    +make, model, years
+    +category
+    +grade
+    +price
+    +route
+    +available
+    +checkedAt
+  }
+  class Order {
+    +id
+    +customer
+    +price
+    +offer
+    +status
+    +createdAt
+  }
+  class SellRequest {
+    +id
+    +type: part or car
+    +route
+    +price
+    +photos
+    +status
+  }
+  class Auction {
+    +id
+    +city
+    +start
+    +photos
+    +report
+    +ends
+  }
+  class Bid {
+    +amount
+    +time
+  }
+  class YardReview {
+    +name
+    +score
+    +comment
+  }
+  class PackageRequest {
+    +plan
+    +owner
+    +status
+  }
+  class Visitor {
+    +profile
+    +vehicle
+    +favorites
+    +compare
+  }
+  Yard "1" --> "many" Part : lists
+  Yard "1" --> "many" YardReview : receives
+  Yard "1" --> "many" PackageRequest : asks for
+  Part "1" --> "many" Order : is asked for in
+  SellRequest "1" --> "0..1" Part : becomes
+  Auction "1" --> "many" Bid : receives
+  Visitor "1" --> "many" Order : makes
+  Visitor "1" --> "many" SellRequest : sends
+  Visitor "1" --> "many" Bid : places
+  Visitor "1" --> "many" Part : saves
