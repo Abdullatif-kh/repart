@@ -1,7 +1,7 @@
 // Offline cache. Everything the site uses is stored on the first visit, so it keeps working
 // without a connection. VERSION is the number of the release (see VERSIONING.md); a new one replaces the cache.
 
-const VERSION = "repart-1.3.0";
+const VERSION = "repart-1.3.1";
 const FILES = [
   "./",
   "index.html",

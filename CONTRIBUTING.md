@@ -20,6 +20,7 @@ Open http://localhost:8000. The [diagrams](docs/diagrams/README.md) are the quic
 | Movement, loading and photos | `assets/js/motion.js` |
 | Full screen photos | `assets/vendor/photoswipe/`, the unchanged PhotoSwipe 5.4.4 files |
 | Sample parts and yards | `assets/js/catalogue.js` |
+| What is published, and where | `wrangler.jsonc` and `.assetsignore` |
 | How it looks | `assets/css/styles.css` |
 
 ## What every change keeps

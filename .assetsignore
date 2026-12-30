@@ -1,0 +1,6 @@
+# Only the files of the site are published. Everything else stays in the repository.
+/*
+!/index.html
+!/image-sources.html
+!/sw.js
+!/assets

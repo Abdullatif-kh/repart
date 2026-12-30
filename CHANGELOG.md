@@ -4,6 +4,11 @@ What changed in each version, newest first. The numbers follow [VERSIONING.md](V
 
 ## Unreleased
 
+## 1.3.1 (2026-12-30)
+
+### Changed
+- The site has its own address, https://repart.abdullatifkh.com. Every push to `main` puts it online by itself.
+
 ## 1.3.0 (2026-12-28)
 
 ### Added
