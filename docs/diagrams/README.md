@@ -66,7 +66,7 @@ There is no database. These are the records the site keeps in the visitor's brow
 
 ## Architecture
 
-![Architecture: files on GitHub Pages, storage on the device and one outside service](architecture.webp)
+![Architecture: files on Cloudflare, storage on the device and one outside service](architecture.webp)
 
 ## First visit
 

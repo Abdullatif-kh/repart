@@ -4,7 +4,7 @@ sequenceDiagram
   actor V as Visitor
   participant P as Page
   participant W as Offline cache
-  participant H as GitHub Pages
+  participant H as Cloudflare
   V->>P: Open the site
   P-->>V: Loading screen, the mark starts to draw
   P->>H: Styles, scripts and letters

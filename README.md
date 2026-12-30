@@ -6,7 +6,7 @@
 
 A working front-end prototype in Arabic and English, built to test a business idea with real customers and a real yard owner: search by part number or VIN, compare photos and condition grades, find a yard, sell a part or a damaged car, and a workspace for the yard owner.
 
-[**Open the site**](https://abdullatif-kh.github.io/repart/)
+[**Open the site**](https://repart.abdullatifkh.com)
 
 </div>
 
